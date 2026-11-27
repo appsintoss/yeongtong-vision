@@ -451,3 +451,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .cond-more{display:inline-flex;align-items:center;gap:6px;margin-top:16px;padding:9px 14px;border:1px solid var(--line);border-radius:8px;font-size:13.5px;font-weight:600;color:var(--ink2);letter-spacing:-0.01em;transition:border-color .25s,color .25s,background .25s,transform .25s}
 .cond-more:hover{border-color:var(--red);color:var(--red);background:#FDF5F6;transform:translateY(-1px)}
 .cond-more svg{width:13px;height:13px}
+
+/* ---------- 맨 위로 플로팅 버튼 (2026-11-27 추가) ---------- */
+.to-top{position:fixed;right:22px;bottom:28px;z-index:45;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.96);color:var(--ink);box-shadow:0 6px 18px rgba(16,20,28,.12);display:none;align-items:center;justify-content:center;font-size:18px;font-weight:700;cursor:pointer;transition:transform .2s,border-color .2s,color .2s}
+.to-top.is-show{display:flex}
+.to-top:hover{border-color:var(--red);color:var(--red);transform:translateY(-2px)}
+@media (max-width:760px){
+  .to-top{right:14px;bottom:74px;width:42px;height:42px}
+}

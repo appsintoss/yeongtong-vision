@@ -22,7 +22,7 @@
 <meta name="twitter:image" content="https://www.ahn-rm.co.kr/og-image.jpg">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://www.ahn-rm.co.kr/guide/turtle-neck.html">
-<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/site.css?v=2">
 <link rel="stylesheet" href="column.css">
 <script type="application/ld+json">
 {
@@ -753,5 +753,18 @@
     .faq-item dd{max-height:none;padding-bottom:24px}
   </style>
 </noscript>
+<a href="#top" class="to-top" id="toTopBtn" aria-label="맨 위로 이동">↑</a>
+<script>
+(function(){
+  var btn = document.getElementById("toTopBtn");
+  if (!btn) return;
+  function onScroll(){
+    if (window.scrollY > 360) btn.classList.add("is-show");
+    else btn.classList.remove("is-show");
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+})();
+</script>
 </body>
 </html>
