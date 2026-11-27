@@ -20,7 +20,8 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://www.ahn-rm.co.kr/">
 <link rel="preload" as="image" href="img/hero.jpg">
-<link rel="stylesheet" href="assets/site.css?v=4">
+<link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="assets/site.css?v=6">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -850,7 +851,7 @@
                 <a class="g-item" href="img/g4.jpg" target="_blank" rel="noopener"><img src="img/g4.jpg" alt="체외충격파·근골격 초음파 장비" width="520" height="520" loading="lazy"></a>
                 <a class="g-item" href="img/g5.jpg" target="_blank" rel="noopener"><img src="img/g5.jpg" alt="수액·주사 치료실" width="520" height="520" loading="lazy"></a>
                 <a class="g-item" href="img/g6.jpg" target="_blank" rel="noopener"><img src="img/g6.jpg" alt="도수치료 손 치료 장면" width="520" height="520" loading="lazy"></a>
-                <a class="g-item" href="img/g7.jpg" target="_blank" rel="noopener"><img src="img/g7.jpg" alt="대기 공간 소파와 조명" width="520" height="520" loading="lazy"></a>
+                <a class="g-item" href="img/g7.jpg" target="_blank" rel="noopener"><img src="img/g7.jpg" alt="대기 공간 소파와 조명" width="457" height="520" loading="lazy"></a>
               </div>
               <div class="g-set" aria-hidden="true">
                 <a class="g-item" href="img/g1.jpg" target="_blank" tabindex="-1" rel="noopener"><img src="img/g1.jpg" alt="" width="520" height="520" loading="lazy"></a>
@@ -859,7 +860,7 @@
                 <a class="g-item" href="img/g4.jpg" target="_blank" tabindex="-1" rel="noopener"><img src="img/g4.jpg" alt="" width="520" height="520" loading="lazy"></a>
                 <a class="g-item" href="img/g5.jpg" target="_blank" tabindex="-1" rel="noopener"><img src="img/g5.jpg" alt="" width="520" height="520" loading="lazy"></a>
                 <a class="g-item" href="img/g6.jpg" target="_blank" tabindex="-1" rel="noopener"><img src="img/g6.jpg" alt="" width="520" height="520" loading="lazy"></a>
-                <a class="g-item" href="img/g7.jpg" target="_blank" tabindex="-1" rel="noopener"><img src="img/g7.jpg" alt="" width="520" height="520" loading="lazy"></a>
+                <a class="g-item" href="img/g7.jpg" target="_blank" tabindex="-1" rel="noopener"><img src="img/g7.jpg" alt="" width="457" height="520" loading="lazy"></a>
               </div>
             </div>
           </div>
@@ -912,7 +913,7 @@
           <p class="way-addr">경기 수원시 영통구 봉영로 1612 보보스프라자 4층 407호</p>
           <p class="way-lot">지번 : 경기 수원시 영통구 영통동 1007-1 (영통역 1번 출구에서 도보 400m)</p>
           <figure class="map">
-            <img src="img/map.svg?v=1" alt="영통비전재활의학과의원 위치 지도" width="1000" height="620" loading="lazy">
+            <div class="map-canvas" id="osmMap" role="region" aria-label="영통비전재활의학과의원 위치 지도. 경기도 수원시 영통구 봉영로 1612 보보스프라자 4층 407호, 영통역 1번 출구 인근. 손가락이나 마우스로 확대·축소·이동할 수 있습니다."></div>
             <figcaption class="map-note">지도 © OpenStreetMap 기여자</figcaption>
           </figure>
           <div class="map-acts">
@@ -1397,6 +1398,16 @@
   var closeGal = document.getElementById("closeAllGallery");
   var grid = document.getElementById("galModalGrid");
   if (openGal && modal && grid) {
+    var lastFocus = null;
+    function lockScroll(on) {
+      document.documentElement.classList.toggle("is-locked", on);
+      document.body.classList.toggle("is-locked", on);
+    }
+    function closeModal() {
+      modal.classList.remove("is-open");
+      lockScroll(false);
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
     openGal.addEventListener("click", function(){
       if (!grid.children.length) {
         var items = document.querySelectorAll('.g-marquee .g-set:not([aria-hidden="true"]) .g-item');
@@ -1416,11 +1427,85 @@
           grid.appendChild(card);
         });
       }
+      lastFocus = openGal;
       modal.classList.add("is-open");
+      lockScroll(true);
+      if (closeGal) closeGal.focus();
     });
-    if (closeGal) closeGal.addEventListener("click", function(){ modal.classList.remove("is-open"); });
-    modal.addEventListener("click", function(e){ if (e.target === modal) modal.classList.remove("is-open"); });
+    if (closeGal) closeGal.addEventListener("click", closeModal);
+    modal.addEventListener("click", function(e){ if (e.target === modal) closeModal(); });
+    document.addEventListener("keydown", function(e){
+      if (e.key === "Escape" && modal.classList.contains("is-open")) closeModal();
+    });
   }
+})();
+</script>
+<script src="assets/vendor/leaflet/leaflet.js"></script>
+<script>
+/* 실제 지도(Leaflet 1.9.4 + OpenStreetMap 타일) — 2026-11-27 교체 */
+(function(){
+  var box = document.getElementById("osmMap");
+  if (!box) return;
+  var CLINIC = [37.2544882, 127.0749674]; /* 보보스프라자빌딩 · OSM way 170425458 */
+  var STATION = [37.2540073, 127.0740864]; /* 영통역 · OSM node 7139198202 */
+
+  function stillImage(){
+    var link = document.createElement("a");
+    link.className = "map-still";
+    link.href = "https://map.naver.com/p/entry/place/13229209";
+    link.target = "_blank";
+    link.rel = "noopener";
+    var pic = document.createElement("img");
+    pic.src = "img/map.jpg";
+    pic.alt = "영통비전재활의학과의원 위치 약도(정적 이미지). 보보스프라자 4층, 봉영로와 반달로 128번길 사이";
+    pic.width = 1200;
+    pic.height = 865;
+    link.appendChild(pic);
+    box.className = box.className + " is-still";
+    box.appendChild(link);
+  }
+
+  if (!window.L || !L.map || !L.tileLayer || !L.marker) { stillImage(); return; }
+
+  var map = L.map(box, {
+    center: CLINIC,
+    zoom: 17,
+    minZoom: 14,
+    maxZoom: 19,
+    zoomControl: false,
+    scrollWheelZoom: false
+  });
+
+  L.control.zoom({ position: "topleft" }).addTo(map);
+  L.control.scale({ position: "bottomleft", imperial: false, maxWidth: 110 }).addTo(map);
+
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19,
+    attribution: '지도 &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> 기여자'
+  }).addTo(map);
+
+  var clinicIcon = L.divIcon({
+    className: "clinic-pin",
+    iconSize: [0, 0],
+    iconAnchor: [0, 0],
+    html: '<span class="pin-dot"></span><span class="pin-cap"><b>영통비전재활의학과의원</b><i>보보스프라자 4층</i></span>'
+  });
+  L.marker(CLINIC, {
+    icon: clinicIcon,
+    title: "영통비전재활의학과의원 (보보스프라자 4층 407호)",
+    keyboard: false,
+    riseOnHover: true
+  }).addTo(map);
+
+  var stationIcon = L.divIcon({
+    className: "st-pin",
+    iconSize: [0, 0],
+    iconAnchor: [0, 0],
+    html: '<span class="st-dot"></span><span class="st-cap">영통역</span>'
+  });
+  L.marker(STATION, { icon: stationIcon, interactive: false, keyboard: false }).addTo(map);
+
+  window.setTimeout(function(){ map.invalidateSize(); }, 400);
 })();
 </script>
 </body>
