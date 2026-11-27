@@ -20,7 +20,7 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://www.ahn-rm.co.kr/">
 <link rel="preload" as="image" href="img/hero.jpg">
-<link rel="stylesheet" href="assets/site.css?v=2">
+<link rel="stylesheet" href="assets/site.css?v=3">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -898,6 +898,9 @@
             </a>
           </div>
         </div>
+        <div class="g-more-wrap">
+          <button type="button" class="g-more-btn" id="openAllGallery">시설 전체 보기 (7장) &rsaquo;</button>
+        </div>
       </div>
     </div>
   </section>
@@ -911,7 +914,7 @@
           <p class="way-addr">경기 수원시 영통구 봉영로 1612 보보스프라자 4층 407호</p>
           <p class="way-lot">지번 : 경기 수원시 영통구 영통동 1007-1 (영통역 1번 출구에서 도보 400m)</p>
           <figure class="map">
-            <img src="img/map.jpg?v=2" alt="영통비전재활의학과의원 위치 지도" width="1200" height="865" loading="lazy">
+            <img src="img/map.svg?v=1" alt="영통비전재활의학과의원 위치 지도" width="1000" height="620" loading="lazy">
             <figcaption class="map-note">지도 © OpenStreetMap 기여자</figcaption>
           </figure>
           <div class="map-acts">
@@ -1363,17 +1366,57 @@
     .hero-title .ch{clip-path:none}
   </style>
 </noscript>
+<div class="gal-modal" id="galModal" role="dialog" aria-modal="true" aria-label="시설 전체 보기">
+  <div class="gal-modal-box">
+    <div class="gal-modal-head">
+      <h3>병원 시설 전체 보기</h3>
+      <button type="button" class="gal-modal-close" id="closeAllGallery" aria-label="닫기">&times;</button>
+    </div>
+    <div class="gal-modal-grid" id="galModalGrid"></div>
+  </div>
+</div>
 <a href="#top" class="to-top" id="toTopBtn" aria-label="맨 위로 이동">↑</a>
 <script>
 (function(){
   var btn = document.getElementById("toTopBtn");
-  if (!btn) return;
-  function onScroll(){
-    if (window.scrollY > 360) btn.classList.add("is-show");
-    else btn.classList.remove("is-show");
+  var brand = document.querySelector(".brand");
+  function goTop(e){
+    if (e) e.preventDefault();
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
+  if (brand) brand.addEventListener("click", goTop);
+  if (btn) {
+    btn.addEventListener("click", goTop);
+    function onScroll(){
+      if (window.scrollY > 360) btn.classList.add("is-show");
+      else btn.classList.remove("is-show");
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+  var openGal = document.getElementById("openAllGallery");
+  var modal = document.getElementById("galModal");
+  var closeGal = document.getElementById("closeAllGallery");
+  var grid = document.getElementById("galModalGrid");
+  if (openGal && modal && grid) {
+    openGal.addEventListener("click", function(){
+      if (!grid.children.length) {
+        var items = document.querySelectorAll(".g-marquee .g-item:not([aria-hidden="true"])");
+        items.forEach(function(item){
+          var img = item.querySelector("img");
+          var cap = item.getAttribute("data-cap") || (img && img.alt) || "";
+          if (!img) return;
+          var card = document.createElement("div");
+          card.className = "gal-modal-item";
+          card.innerHTML = "<img src=\"" + img.src + "\" alt=\"" + cap + "\"><span>" + cap + "</span>";
+          grid.appendChild(card);
+        });
+      }
+      modal.classList.add("is-open");
+    });
+    if (closeGal) closeGal.addEventListener("click", function(){ modal.classList.remove("is-open"); });
+    modal.addEventListener("click", function(e){ if (e.target === modal) modal.classList.remove("is-open"); });
+  }
 })();
 </script>
 </body>
