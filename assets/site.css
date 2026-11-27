@@ -146,6 +146,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .more-link{display:inline-flex;align-items:center;gap:4px;font-size:14px;font-weight:500;color:var(--muted);transition:color .25s}
 .more-link:hover{color:var(--ink)}
 .more-link svg{width:14px;height:14px}
+.panel-more{display:inline-flex;align-items:center;gap:4px;padding:0;border:0;background:none;font-family:inherit;font-size:14px;font-weight:500;line-height:1.4;color:var(--muted);cursor:pointer;transition:color .25s}
+.panel-more:hover{color:var(--ink)}
 /* ---------- 시설 보기: 무한 가로 마퀴 슬라이더 ---------- */
 .g-marquee{position:relative;margin-top:24px;max-width:100%;overflow:hidden;border-radius:10px}
 .g-track{display:flex;width:max-content;animation:gScroll 36s linear infinite}
