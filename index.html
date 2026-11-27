@@ -1399,7 +1399,7 @@
   if (openGal && modal && grid) {
     openGal.addEventListener("click", function(){
       if (!grid.children.length) {
-        var items = document.querySelectorAll(".g-marquee .g-item:not([aria-hidden="true"])");
+        var items = document.querySelectorAll('.g-marquee .g-set:not([aria-hidden="true"]) .g-item');
         items.forEach(function(item){
           var img = item.querySelector("img");
           var cap = item.getAttribute("data-cap") || (img && img.alt) || "";
