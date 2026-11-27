@@ -1406,7 +1406,13 @@
           if (!img) return;
           var card = document.createElement("div");
           card.className = "gal-modal-item";
-          card.innerHTML = "<img src=\"" + img.src + "\" alt=\"" + cap + "\"><span>" + cap + "</span>";
+          var pic = document.createElement("img");
+          pic.src = img.getAttribute("src");
+          pic.alt = cap;
+          var label = document.createElement("span");
+          label.textContent = cap;
+          card.appendChild(pic);
+          card.appendChild(label);
           grid.appendChild(card);
         });
       }
