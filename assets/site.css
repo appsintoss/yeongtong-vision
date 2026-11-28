@@ -28,8 +28,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .brand-mark{width:40px;height:40px;border-radius:11px;background:#FDF3F5;display:grid;place-items:center;flex:0 0 auto}
 .brand-txt strong{display:block;font-size:19px;font-weight:800;line-height:1.1;letter-spacing:-0.04em}
 .brand-txt span{display:block;margin-top:3px;font-size:10.5px;font-weight:600;color:var(--muted);letter-spacing:-0.01em}
-.site-nav{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:46px}
-.site-nav a{position:relative;padding:6px 0;font-size:15.5px;font-weight:600;color:var(--ink2);letter-spacing:-0.02em}
+.site-nav{display:flex;gap:clamp(18px,2.3vw,38px);margin:0 auto}
+.site-nav a{position:relative;padding:6px 0;font-size:15.5px;font-weight:600;color:var(--ink2);letter-spacing:-0.02em;white-space:nowrap}
 .site-nav a::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--red);transform:scaleX(0);transition:transform .28s ease}
 .site-nav a:hover::after,.site-nav a.is-active::after{transform:scaleX(1)}
 .head-cta{display:flex;align-items:center;gap:10px;flex:0 0 auto}
@@ -377,7 +377,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* ---------- responsive ---------- */
 @media (max-width:1080px){
-  .site-nav{gap:32px}
+  .site-nav{gap:16px}
+  .site-nav a{font-size:14.5px}
   .feat-grid{grid-template-columns:repeat(2,1fr)}
   .tile-grid{grid-template-columns:repeat(4,1fr)}
 }
