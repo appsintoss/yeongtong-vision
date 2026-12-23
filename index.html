@@ -696,15 +696,19 @@
           <p class="ck-sub">평소 걸을 때 한 걸음의 길이(보폭)를 맞춰 보세요.</p>
           <div class="ck-out"><b id="stVal">70</b><span>cm</span></div>
           <div class="ck-stage">
-            <svg class="ck-svg" id="stSvg" viewBox="0 0 848 1180" role="img" aria-label="보폭 체크">
-              <image href="img/selfcheck/stride-woman.jpg" x="0" y="0" width="848" height="1130"/>
-              <g stroke="#2563EB" stroke-width="4">
-                <line id="stRuleX1" x1="0" y1="1126" x2="0" y2="1158"/>
-                <line id="stRuleX2" x1="0" y1="1126" x2="0" y2="1158"/>
-                <line id="stRuleL" x1="0" y1="1142" x2="0" y2="1142"/>
-              </g>
-              <text id="stRuleTxt" x="0" y="1172" text-anchor="middle" font-size="34" fill="#2563EB">70cm</text>
-            </svg>
+            <div class="ck-shwrap">
+              <video id="stVid" muted playsinline autoplay loop preload="auto" width="720" height="1280">
+                <source src="img/selfcheck/stride-walk.mp4" type="video/mp4">
+              </video>
+              <svg class="ck-svg" id="stSvg" viewBox="0 0 720 1280" role="img" aria-label="보폭 체크">
+                <g stroke="#2563EB" stroke-width="4">
+                  <line id="stRuleX1" x1="0" y1="1198" x2="0" y2="1230"/>
+                  <line id="stRuleX2" x1="0" y1="1198" x2="0" y2="1230"/>
+                  <line id="stRuleL" x1="0" y1="1214" x2="0" y2="1214"/>
+                </g>
+                <text id="stRuleTxt" x="0" y="1258" text-anchor="middle" font-size="34" fill="#2563EB">70cm</text>
+              </svg>
+            </div>
           </div>
           <p class="ck-msg" id="stMsg"></p>
           <input class="ck-slider" id="stRange" type="range" min="20" max="80" value="70" step="1" aria-label="보폭(cm)">
@@ -783,7 +787,7 @@
     setSh(131);
 
     /* ---------- 보폭 ---------- */
-    var CX=434, PXCM=2.4;
+    var CX=369, PXCM=2.04;
     var stVal=document.getElementById('stVal'), stRange=document.getElementById('stRange');
     var stMsg=document.getElementById('stMsg');
     var rX1=document.getElementById('stRuleX1'), rX2=document.getElementById('stRuleX2'), rL=document.getElementById('stRuleL'), rT=document.getElementById('stRuleTxt');
@@ -803,6 +807,14 @@
     }
     stRange.addEventListener('input',function(){setSt(+stRange.value);});
     setSt(70);
+    var stVid=document.getElementById('stVid');
+    if(stVid){
+      stVid.muted=true;
+      var spp=stVid.play(); if(spp&&spp.catch) spp.catch(function(){});
+      if(window.IntersectionObserver){
+        new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ var q=stVid.play(); if(q&&q.catch) q.catch(function(){}); } else stVid.pause(); }); },{threshold:.15}).observe(stVid);
+      }
+    }
   })();
   </script>
 
