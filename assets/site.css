@@ -515,3 +515,25 @@ html.is-locked,body.is-locked{overflow:hidden}
 .tiles .tile.is-in:nth-child(3n+2){animation-delay:1.2s}
 .tiles .tile.is-in:nth-child(3n){animation-delay:2.4s}
 @media (prefers-reduced-motion:reduce){.tiles .tile.is-in{animation:none}}
+
+/* ---------- 내 몸 체크 (자가 가동범위) ---------- */
+.ck{background:#F5F7FA}
+  .ck{padding:56px 0 64px;background:var(--soft)}
+  .ck-wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  .ck-head{text-align:center;margin-bottom:30px}
+  .ck-head h2{margin:0;font-size:clamp(26px,3.4vw,38px);font-weight:800;letter-spacing:-0.04em}
+  .ck-head p{margin:14px 0 0;color:var(--muted);font-size:16px;line-height:1.7}
+  .ck-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .ck-card{background:#fff;border:1px solid var(--line2);border-radius:20px;padding:28px 24px 26px;display:flex;flex-direction:column}
+  .ck-card h3{margin:0;font-size:21px;font-weight:800;letter-spacing:-0.03em}
+  .ck-card .ck-sub{margin:8px 0 0;color:var(--muted);font-size:14px;line-height:1.6}
+  .ck-stage{flex:1;display:flex;align-items:center;justify-content:center;padding:6px 0}
+  svg.ck-svg{width:100%;max-width:320px;height:auto;display:block;touch-action:none;user-select:none}
+  .ck-out{display:flex;align-items:baseline;justify-content:center;gap:6px;margin:2px 0 10px}
+  .ck-out b{font-size:52px;font-weight:800;letter-spacing:-0.04em;font-variant-numeric:tabular-nums}
+  .ck-out span{font-size:20px;font-weight:700;color:var(--muted)}
+  .ck-msg{margin:0;text-align:center;font-size:15.5px;line-height:1.65;color:var(--ink2);min-height:50px}
+  .ck-msg strong{color:var(--red);font-weight:700}
+  .ck-slider{width:100%;margin:14px 0 0;accent-color:var(--red)}
+  .ck-note{margin:22px 0 0;text-align:center;color:var(--muted);font-size:13px;line-height:1.6}
+  @media(max-width:720px){.ck-grid{grid-template-columns:1fr}.ck{padding:40px 0 44px}}
