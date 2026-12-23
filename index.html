@@ -673,16 +673,15 @@
           <div class="ck-out"><b id="shVal">131</b><span>도</span></div>
           <div class="ck-stage">
             <div class="ck-shwrap">
-              <img id="shImg" src="img/selfcheck/shoulder-frames/f036.webp" width="720" height="1280" alt="" draggable="false">
-              <img id="shImgB" src="img/selfcheck/shoulder-frames/f036.webp" width="720" height="1280" alt="" draggable="false" aria-hidden="true">
+              <canvas id="shCanvas" width="720" height="1280" role="img" aria-label="팔을 올린 각도에 따른 어깨 모습"></canvas>
               <svg class="ck-svg" id="shSvg" viewBox="0 0 720 1280" role="img" aria-label="어깨 관절 가동 범위 체크">
                 <path id="shArc" d="" fill="none" stroke="#E3E8F0" stroke-width="13" stroke-linecap="round"/>
                 <path id="shArcOn" d="" fill="none" stroke="#2563EB" stroke-width="13" stroke-linecap="round"/>
                 <g id="shTicks" fill="none" stroke="#8A96A8" stroke-width="3"></g>
                 <circle id="shBall" cx="0" cy="0" r="19" fill="#9BE339" stroke="#fff" stroke-width="5"/>
-                <text x="535" y="1210" text-anchor="middle" font-size="32" fill="#7E8896" paint-order="stroke" stroke="#fff" stroke-width="5">0°</text>
-                <text x="48" y="604" text-anchor="start" font-size="32" fill="#7E8896" paint-order="stroke" stroke="#fff" stroke-width="5">90°</text>
-                <text x="420" y="58" text-anchor="middle" font-size="32" fill="#7E8896" paint-order="stroke" stroke="#fff" stroke-width="5">180°</text>
+                <text x="221" y="730" text-anchor="middle" font-size="32" fill="#7E8896" paint-order="stroke" stroke="#fff" stroke-width="5">0°</text>
+                <text x="50" y="494" text-anchor="start" font-size="32" fill="#7E8896" paint-order="stroke" stroke="#fff" stroke-width="5">90°</text>
+                <text x="221" y="252" text-anchor="middle" font-size="32" fill="#7E8896" paint-order="stroke" stroke="#fff" stroke-width="5">180°</text>
               </svg>
             </div>
           </div>
@@ -697,9 +696,7 @@
           <div class="ck-out"><b id="stVal">70</b><span>cm</span></div>
           <div class="ck-stage">
             <div class="ck-shwrap">
-              <video id="stVid" muted playsinline autoplay loop preload="auto" width="720" height="1280">
-                <source src="img/selfcheck/stride-walk.mp4" type="video/mp4">
-              </video>
+              <video id="stVid" src="img/selfcheck/stride-walk.mp4" muted playsinline autoplay loop preload="auto" width="720" height="1280"></video>
               <svg class="ck-svg" id="stSvg" viewBox="0 0 720 1280" role="img" aria-label="보폭 체크">
                 <g stroke="#2563EB" stroke-width="4">
                   <line id="stRuleX1" x1="0" y1="1198" x2="0" y2="1230"/>
@@ -735,23 +732,25 @@
 
   <script>
   (function(){
-    /* ---------- 어깨 (AI 영상 인물 + 각도 연동) ---------- */
-    var SX=537, SY=590, R=510, VW=720, VH=1280;
+    /* ---------- 어깨 (canvas 한 장 — 편안·통증 프레임을 각도에 따라 섞는다) ---------- */
+    var SX=221, SY=483, R=195, VW=720, VH=1280;
     var shVal=document.getElementById('shVal'), shRange=document.getElementById('shRange');
     var shArcOn=document.getElementById('shArcOn'), shBall=document.getElementById('shBall');
     var shMsg=document.getElementById('shMsg'), shSvg=document.getElementById('shSvg');
-    var shImg=document.getElementById('shImg'), shImgB=document.getElementById('shImgB'), shTop=true, shCur=-1;
-    var SHFPS=24, SHFN=57;
-    /* [각도, 영상 시각(초)] — 영상에서 팔 각도를 0.1초 간격으로 재어 맞춘 표 */
-    var SHMAP=[[0,0.0],[10,0.417],[20,0.5],[30,0.625],[40,0.708],[50,0.792],[60,0.875],[70,0.958],[80,1.042],[90,1.125],[100,1.208],[110,1.292],[120,1.375],[130,1.5],[140,1.625],[150,1.75],[160,1.917],[170,2.125],[180,2.333]];
-    function shTime(a){
-      for(var i=1;i<SHMAP.length;i++){
-        if(a<=SHMAP[i][0]){
-          var p0=SHMAP[i-1], p1=SHMAP[i];
-          return p0[1]+(p1[1]-p0[1])*((a-p0[0])/(p1[0]-p0[0]));
+    var shCv=document.getElementById('shCanvas'), shCtx=shCv.getContext('2d');
+    var SH_CALM_N=71, SH_PAIN_N=96;
+    /* [각도, 편안 프레임, 통증 프레임] — MediaPipe로 잰 각도를 0~180°로 맞춰 5°마다 고른 프레임 */
+    var SHT=[[0,0,0],[5,24.9,13.8],[10,27.2,15.7],[15,28.5,17.5],[20,29.8,19.1],[25,31.1,20.7],[30,32.1,21.8],[35,33.4,22.9],[40,34.5,24.1],[45,35.9,25.4],[50,36.9,26.8],[55,38.3,28.2],[60,39.2,29.4],[65,39.8,30.3],[70,41.6,31.6],[75,43.6,34.7],[80,44.3,37.7],[85,44.8,42.9],[90,46.7,46.2],[95,50.2,46.5],[100,51.1,46.8],[105,51.5,47.1],[110,51.9,47.8],[115,52.5,49.6],[120,53.5,51.0],[125,54.5,52.2],[130,55.1,53.8],[135,56.5,55.6],[140,57.3,56.3],[145,57.8,56.8],[150,59.1,57.9],[155,60.5,59.5],[160,61.8,61.8],[165,63.7,63.9],[170,65.0,67.9],[175,66.9,71.2],[180,70.0,93.0]];
+    function shFrame(col,a){
+      if(a<=0) return SHT[0][col];
+      if(a>=180) return SHT[SHT.length-1][col];
+      for(var i=1;i<SHT.length;i++){
+        if(a<=SHT[i][0]){
+          var p0=SHT[i-1], p1=SHT[i];
+          return p0[col]+(p1[col]-p0[col])*((a-p0[0])/(p1[0]-p0[0]));
         }
       }
-      return SHMAP[SHMAP.length-1][1];
+      return SHT[SHT.length-1][col];
     }
     function ptRad(a,rr){var r=a*Math.PI/180;return [SX-Math.sin(r)*rr, SY+Math.cos(r)*rr];}
     function arcPath(a1,a2){
@@ -767,18 +766,37 @@
       ln.setAttribute('x2',p2[0].toFixed(1)); ln.setAttribute('y2',p2[1].toFixed(1));
       ticks.appendChild(ln);
     }
+    var shCalm=[], shPain=[];
+    function shSrc(kind,i){ return 'img/selfcheck/shoulder-'+kind+'/f'+('00'+i).slice(-3)+'.webp'; }
+    var shCur=131, shTarget=131, shRaf=0;
+    function shDraw(){
+      var av=shCur;
+      var fp=Math.round(shFrame(2,av)), fc=Math.round(shFrame(1,av));
+      var ip=shPain[Math.max(0,Math.min(SH_PAIN_N-1,fp))], ic=shCalm[Math.max(0,Math.min(SH_CALM_N-1,fc))];
+      if(ip && ip.complete && ip.naturalWidth){ shCtx.drawImage(ip,0,0,VW,VH); }
+      var mix=Math.max(0,Math.min(1,(av-120)/30));
+      if(mix>0 && ic && ic.complete && ic.naturalWidth){ shCtx.globalAlpha=mix; shCtx.drawImage(ic,0,0,VW,VH); shCtx.globalAlpha=1; }
+      var b=ptRad(av,R);
+      shBall.setAttribute('cx',b[0].toFixed(1)); shBall.setAttribute('cy',b[1].toFixed(1));
+      shArcOn.setAttribute('d', av<=0?'M 0 0':arcPath(0,av));
+    }
+    (function(){
+      var left=SH_CALM_N+SH_PAIN_N;
+      function one(){ left--; if(!shRaf) shDraw(); }
+      for(var i=0;i<SH_CALM_N;i++){ var im=new Image(); im.onload=one; im.onerror=one; im.src=shSrc('calm',i); shCalm.push(im); }
+      for(var j=0;j<SH_PAIN_N;j++){ var im2=new Image(); im2.onload=one; im2.onerror=one; im2.src=shSrc('pain',j); shPain.push(im2); }
+    })();
+    function shTick(){
+      shRaf=0;
+      shCur += (shTarget-shCur)*0.18;
+      if(Math.abs(shTarget-shCur)<0.25) shCur=shTarget;
+      shDraw();
+      if(shCur!==shTarget) shRaf=requestAnimationFrame(shTick);
+    }
     function setSh(a){
       a=Math.max(0,Math.min(180,Math.round(a)));
       shVal.textContent=a; shRange.value=a;
-      var b=ptRad(a,R);
-      shBall.setAttribute('cx',b[0].toFixed(1)); shBall.setAttribute('cy',b[1].toFixed(1));
-      shArcOn.setAttribute('d', a<=0?'M 0 0':arcPath(0,a));
-      var fi=Math.round(shTime(a)*SHFPS); fi=Math.max(0,Math.min(SHFN-1,fi));
-      if(fi!==shCur){
-        shCur=fi; var src='img/selfcheck/shoulder-frames/f'+('00'+fi).slice(-3)+'.webp';
-        var nx=shTop?shImgB:shImg, pv=shTop?shImg:shImgB;
-        nx.src=src; nx.style.opacity='1'; pv.style.opacity='0'; shTop=!shTop;
-      }
+      shTarget=a; if(!shRaf) shRaf=requestAnimationFrame(shTick);
       var m;
       if(a>=150) m='<strong>'+a+'도</strong> — 귀 옆~머리 위까지 올라갑니다. 일상에서 팔을 높이 드는 동작은 대부분 가능한 각도예요.';
       else if(a>=120) m='<strong>'+a+'도</strong> — 눈높이를 넘어 귀 쪽으로 올라갑니다. 올릴 때 통증이나 힘 빠짐이 있다면 확인이 필요해요.';
@@ -788,8 +806,6 @@
       else m='<strong>'+a+'도</strong> — 팔이 몸 옆에 붙어 있는 높이예요. 이 각도부터 팔이 안 올라가 힘들어하는 분들이 병원을 찾아요.';
       shMsg.innerHTML=m;
     }
-    function shPreload(){ for(var i=0;i<SHFN;i++){ var im=new Image(); im.src='img/selfcheck/shoulder-frames/f'+('00'+i).slice(-3)+'.webp'; } }
-    if(window.addEventListener){ window.addEventListener('load',function(){ if(window.requestIdleCallback) requestIdleCallback(shPreload,{timeout:1200}); else setTimeout(shPreload,500); }); }
     shRange.addEventListener('input',function(){setSh(+shRange.value);});
     function angFromEvent(e){
       var r=shSvg.getBoundingClientRect(), sx=r.left+(SX/VW)*r.width, sy=r.top+(SY/VH)*r.height;
@@ -808,6 +824,16 @@
     var stVal=document.getElementById('stVal'), stRange=document.getElementById('stRange');
     var stMsg=document.getElementById('stMsg');
     var rX1=document.getElementById('stRuleX1'), rX2=document.getElementById('stRuleX2'), rL=document.getElementById('stRuleL'), rT=document.getElementById('stRuleTxt');
+    var stVid=document.getElementById('stVid');
+    var ST_SRC={short:'img/selfcheck/stride-short.mp4',mid:'img/selfcheck/stride-mid.mp4',walk:'img/selfcheck/stride-walk.mp4'};
+    var stKind='walk';
+    function stSetVid(cm){
+      if(!stVid) return;
+      var k=cm<40?'short':(cm<58?'mid':'walk');
+      if(k===stKind) return;
+      stKind=k; stVid.src=ST_SRC[k]; stVid.load();
+      var q=stVid.play(); if(q&&q.catch) q.catch(function(){});
+    }
     function setSt(cm){
       cm=Math.max(20,Math.min(80,Math.round(cm)));
       stVal.textContent=cm; stRange.value=cm;
@@ -821,10 +847,10 @@
       else if(cm<58) m='<strong>'+cm+'cm</strong> — 조금 짧은 편이에요. 평소보다 보폭이 줄었다면 무릎·엉덩이 상태를 확인해 보세요.';
       else m='<strong>'+cm+'cm</strong> — 보통 성인 보폭은 60~75cm 안팎이에요.';
       stMsg.innerHTML=m;
+      stSetVid(cm);
     }
     stRange.addEventListener('input',function(){setSt(+stRange.value);});
     setSt(70);
-    var stVid=document.getElementById('stVid');
     if(stVid){
       stVid.muted=true;
       var spp=stVid.play(); if(spp&&spp.catch) spp.catch(function(){});
