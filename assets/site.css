@@ -536,6 +536,16 @@ html.is-locked,body.is-locked{overflow:hidden}
   .ck-msg strong{color:var(--red);font-weight:700}
   .ck-slider{width:100%;margin:14px 0 0;accent-color:var(--red)}
   .ck-note{margin:22px 0 0;text-align:center;color:var(--muted);font-size:13px;line-height:1.6}
+  .ck-card.ck-full{grid-column:1/-1}
+  .lb-list{display:flex;flex-direction:column;gap:10px;width:100%;max-width:620px;margin:6px auto 0}
+  .lb-item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line2);border-radius:14px;padding:14px 16px;font:inherit;font-size:15.5px;line-height:1.55;color:var(--ink2);cursor:pointer;transition:border-color .15s,background .15s}
+  .lb-item .lb-box{flex:0 0 auto;width:22px;height:22px;border-radius:50%;border:2px solid #C6CED9;display:inline-flex;align-items:center;justify-content:center}
+  .lb-item[aria-pressed="true"]{border-color:var(--red);background:#FFF6F6}
+  .lb-item[aria-pressed="true"] .lb-box{border-color:var(--red);background:var(--red)}
+  .lb-item[aria-pressed="true"] .lb-box::after{content:"";width:8px;height:8px;border-radius:50%;background:#fff}
+  .lb-cta{display:none;align-items:center;justify-content:center;align-self:center;margin:14px auto 0;padding:12px 22px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;font-size:15.5px;text-decoration:none}
+  .lb-cta.show{display:inline-flex}
+  #lbCard .ck-msg{margin-top:14px}
   @media(max-width:720px){.ck-grid{grid-template-columns:1fr}.ck{padding:40px 0 44px}}
 .ck-stage svg.ck-svg{border-radius:20px;overflow:hidden;background:#D6D8DB}
 
