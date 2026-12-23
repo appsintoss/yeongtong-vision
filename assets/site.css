@@ -540,5 +540,7 @@ html.is-locked,body.is-locked{overflow:hidden}
 .ck-stage svg.ck-svg{border-radius:20px;overflow:hidden;background:#D6D8DB}
 
 .ck-shwrap{position:relative;width:100%;max-width:300px;aspect-ratio:720/1280;border-radius:20px;overflow:hidden;background:#D6D8DB}
-.ck-shwrap video,.ck-shwrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ck-shwrap video,.ck-shwrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:opacity .12s linear}
+.ck-shwrap img{opacity:0}
+.ck-shwrap img#shImg{opacity:1}
 .ck-shwrap svg.ck-svg{position:absolute;inset:0;width:100%;height:100%;max-width:none;border-radius:0;background:transparent}
