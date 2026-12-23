@@ -665,32 +665,7 @@
         <p>슬라이더를 움직여 오늘의 몸 상태를 가볍게 확인해 보세요.</p>
       </div>
 
-      <div class="ck-grid">
-        <!-- 어깨 -->
-        <article class="ck-card">
-          <h3>팔, 어디까지 올라가나요?</h3>
-          <p class="ck-sub">팔을 옆에 붙인 채(0°) 천천히 들어 올려 보세요. 멈추는 각도를 맞춰 보세요.</p>
-          <div class="ck-out"><b id="shVal">131</b><span>도</span></div>
-          <div class="ck-stage">
-            <div class="ck-shwrap">
-              <video id="shVid" muted playsinline preload="auto" poster="img/selfcheck/shoulder-poster.jpg" width="720" height="1280">
-                <source src="img/selfcheck/shoulder-raise.mp4" type="video/mp4">
-              </video>
-              <svg class="ck-svg" id="shSvg" viewBox="0 0 720 1280" role="img" aria-label="어깨 관절 가동 범위 체크">
-                <path id="shArc" d="" fill="none" stroke="#E3E8F0" stroke-width="13" stroke-linecap="round"/>
-                <path id="shArcOn" d="" fill="none" stroke="#2563EB" stroke-width="13" stroke-linecap="round"/>
-                <g id="shTicks" fill="none" stroke="#8A96A8" stroke-width="3"></g>
-                <circle id="shBall" cx="0" cy="0" r="19" fill="#9BE339" stroke="#fff" stroke-width="5"/>
-                <text x="535" y="1210" text-anchor="middle" font-size="32" fill="#7E8896">0°</text>
-                <text x="36" y="652" text-anchor="start" font-size="32" fill="#7E8896">90°</text>
-                <text x="420" y="106" text-anchor="middle" font-size="32" fill="#7E8896">180°</text>
-              </svg>
-            </div>
-          </div>
-          <p class="ck-msg" id="shMsg"></p>
-          <input class="ck-slider" id="shRange" type="range" min="0" max="180" value="131" step="1" aria-label="팔을 올린 각도(도)">
-        </article>
-
+      <div class="ck-grid single">
         <!-- 무릎/보폭 -->
         <article class="ck-card">
           <h3>무릎이 아프면 보폭부터 줄어듭니다</h3>
@@ -718,64 +693,6 @@
 
   <script>
   (function(){
-    /* ---------- 어깨 (AI 영상 인물 + 각도 연동) ---------- */
-    var SX=535, SY=640, R=510, VW=720, VH=1280;
-    var shVal=document.getElementById('shVal'), shRange=document.getElementById('shRange');
-    var shArcOn=document.getElementById('shArcOn'), shBall=document.getElementById('shBall');
-    var shMsg=document.getElementById('shMsg'), shSvg=document.getElementById('shSvg');
-    var shVid=document.getElementById('shVid');
-    /* [각도, 영상 시각(초)] — 영상에서 팔 각도를 0.1초 간격으로 재어 맞춘 표 */
-    var SHMAP=[[0,0],[10,0.57],[20,0.77],[30,0.94],[40,1.1],[50,1.25],[60,1.4],[70,1.55],[80,1.72],[90,1.86],[100,1.98],[110,2.13],[120,2.25],[130,2.38],[140,2.48],[150,2.64],[160,2.79],[170,3.08],[180,3.7]];
-    function shTime(a){
-      for(var i=1;i<SHMAP.length;i++){
-        if(a<=SHMAP[i][0]){
-          var p0=SHMAP[i-1], p1=SHMAP[i];
-          return p0[1]+(p1[1]-p0[1])*((a-p0[0])/(p1[0]-p0[0]));
-        }
-      }
-      return SHMAP[SHMAP.length-1][1];
-    }
-    function ptRad(a,rr){var r=a*Math.PI/180;return [SX-Math.sin(r)*rr, SY+Math.cos(r)*rr];}
-    function arcPath(a1,a2){
-      var p1=ptRad(a1,R), p2=ptRad(a2,R);
-      return 'M '+p1[0].toFixed(1)+' '+p1[1].toFixed(1)+' A '+R+' '+R+' 0 '+((a2-a1)>180?1:0)+' 1 '+p2[0].toFixed(1)+' '+p2[1].toFixed(1);
-    }
-    document.getElementById('shArc').setAttribute('d', arcPath(0,180));
-    var ticks=document.getElementById('shTicks'), ns='http://www.w3.org/2000/svg';
-    for(var a=0;a<=180;a+=15){
-      var p1=ptRad(a,R+8), p2=ptRad(a,R+22);
-      var ln=document.createElementNS(ns,'line');
-      ln.setAttribute('x1',p1[0].toFixed(1)); ln.setAttribute('y1',p1[1].toFixed(1));
-      ln.setAttribute('x2',p2[0].toFixed(1)); ln.setAttribute('y2',p2[1].toFixed(1));
-      ticks.appendChild(ln);
-    }
-    function setSh(a){
-      a=Math.max(0,Math.min(180,Math.round(a)));
-      shVal.textContent=a; shRange.value=a;
-      var b=ptRad(a,R);
-      shBall.setAttribute('cx',b[0].toFixed(1)); shBall.setAttribute('cy',b[1].toFixed(1));
-      shArcOn.setAttribute('d', a<=0?'M 0 0':arcPath(0,a));
-      if(shVid){ if(shVid.readyState>=1){ try{ shVid.currentTime=shTime(a); }catch(e){} } }
-      var m;
-      if(a>=150) m='<strong>'+a+'도</strong> — 귀 옆까지 올라갑니다. 일상에서 팔을 높이 드는 동작은 대부분 가능한 각도예요.';
-      else if(a>=90) m='<strong>'+a+'도</strong> — 눈높이를 넘는 각도예요. 올릴 때 통증이나 힘 빠짐이 있다면 확인이 필요해요.';
-      else m='<strong>'+a+'도</strong> — 90도 아래예요. 머리 감기·옷 갈아입기 같은 동작이 힘들 수 있어요.';
-      shMsg.innerHTML=m;
-    }
-    if(shVid){ shVid.addEventListener('loadedmetadata',function(){ try{ shVid.currentTime=shTime(+shVal.textContent); }catch(e){} }); }
-    shRange.addEventListener('input',function(){setSh(+shRange.value);});
-    function angFromEvent(e){
-      var r=shSvg.getBoundingClientRect(), sx=r.left+(SX/VW)*r.width, sy=r.top+(SY/VH)*r.height;
-      var dx=e.clientX-sx, dy=e.clientY-sy;
-      return Math.max(0,Math.min(180,Math.atan2(-dx,dy)*180/Math.PI));
-    }
-    var drag=false;
-    shSvg.addEventListener('pointerdown',function(e){drag=true; shSvg.setPointerCapture(e.pointerId); setSh(angFromEvent(e));});
-    shSvg.addEventListener('pointermove',function(e){ if(drag) setSh(angFromEvent(e)); });
-    shSvg.addEventListener('pointerup',function(){drag=false;});
-    shSvg.addEventListener('pointercancel',function(){drag=false;});
-    setSh(131);
-
     /* ---------- 보폭 ---------- */
     var CX=434, PXCM=2.4;
     var stVal=document.getElementById('stVal'), stRange=document.getElementById('stRange');
