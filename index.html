@@ -768,10 +768,10 @@
       var m;
       if(a>=150) m='<strong>'+a+'도</strong> — 귀 옆~머리 위까지 올라갑니다. 일상에서 팔을 높이 드는 동작은 대부분 가능한 각도예요.';
       else if(a>=120) m='<strong>'+a+'도</strong> — 눈높이를 넘어 귀 쪽으로 올라갑니다. 올릴 때 통증이나 힘 빠짐이 있다면 확인이 필요해요.';
-      else if(a>=90) m='<strong>'+a+'도</strong> — 어깨~눈높이예요. 머리 감기·옷 갈아입기 같은 일상 동작은 대부분 이 위에서 해요.';
-      else if(a>=60) m='<strong>'+a+'도</strong> — 배~가슴 높이예요. 식탁·세면대 위는 닿지만 머리 쪽은 아직 어려워요.';
-      else if(a>=30) m='<strong>'+a+'도</strong> — 허리 높이쯤이에요. 옷 주머니·낮은 선반은 닿지만 머리 쪽은 어려워요.';
-      else m='<strong>'+a+'도</strong> — 팔이 몸 옆에 붙은 각도예요. 머리 감기·옷 갈아입기처럼 팔을 들어야 하는 동작은 어려워요.';
+      else if(a>=90) m='<strong>'+a+'도</strong> — 어깨~눈높이예요. 머리 감기·옷 갈아입기가 힘들어지는 구간이에요.';
+      else if(a>=60) m='<strong>'+a+'도</strong> — 배~가슴 높이예요. 식탁·세면대는 닿아도 머리 쪽으로는 팔이 잘 안 올라가요.';
+      else if(a>=30) m='<strong>'+a+'도</strong> — 허리 높이쯤이에요. 여기서 팔이 멈추거나, 어깨를 으쓱 들어 올리며 버티는 분들이 많아요.';
+      else m='<strong>'+a+'도</strong> — 팔이 몸 옆에 붙어 있는 높이예요. 이 각도부터 팔이 안 올라가 힘들어하는 분들이 병원을 찾아요.';
       shMsg.innerHTML=m;
     }
     function shPreload(){ for(var i=0;i<SHFN;i++){ var im=new Image(); im.src='img/selfcheck/shoulder-frames/f'+('00'+i).slice(-3)+'.webp'; } }
