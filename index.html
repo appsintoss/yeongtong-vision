@@ -673,16 +673,16 @@
           <div class="ck-out"><b id="shVal">131</b><span>도</span></div>
           <div class="ck-stage">
             <div class="ck-shwrap">
-              <img id="shImg" src="img/selfcheck/shoulder-frames/f067.webp" width="720" height="1280" alt="" draggable="false">
-              <img id="shImgB" src="img/selfcheck/shoulder-frames/f067.webp" width="720" height="1280" alt="" draggable="false" aria-hidden="true">
+              <img id="shImg" src="img/selfcheck/shoulder-frames/f036.webp" width="720" height="1280" alt="" draggable="false">
+              <img id="shImgB" src="img/selfcheck/shoulder-frames/f036.webp" width="720" height="1280" alt="" draggable="false" aria-hidden="true">
               <svg class="ck-svg" id="shSvg" viewBox="0 0 720 1280" role="img" aria-label="어깨 관절 가동 범위 체크">
                 <path id="shArc" d="" fill="none" stroke="#E3E8F0" stroke-width="13" stroke-linecap="round"/>
                 <path id="shArcOn" d="" fill="none" stroke="#2563EB" stroke-width="13" stroke-linecap="round"/>
                 <g id="shTicks" fill="none" stroke="#8A96A8" stroke-width="3"></g>
                 <circle id="shBall" cx="0" cy="0" r="19" fill="#9BE339" stroke="#fff" stroke-width="5"/>
-                <text x="535" y="1210" text-anchor="middle" font-size="32" fill="#7E8896">0°</text>
-                <text x="36" y="652" text-anchor="start" font-size="32" fill="#7E8896">90°</text>
-                <text x="420" y="106" text-anchor="middle" font-size="32" fill="#7E8896">180°</text>
+                <text x="535" y="1210" text-anchor="middle" font-size="32" fill="#7E8896" paint-order="stroke" stroke="#fff" stroke-width="5">0°</text>
+                <text x="48" y="604" text-anchor="start" font-size="32" fill="#7E8896" paint-order="stroke" stroke="#fff" stroke-width="5">90°</text>
+                <text x="420" y="58" text-anchor="middle" font-size="32" fill="#7E8896" paint-order="stroke" stroke="#fff" stroke-width="5">180°</text>
               </svg>
             </div>
           </div>
@@ -736,14 +736,14 @@
   <script>
   (function(){
     /* ---------- 어깨 (AI 영상 인물 + 각도 연동) ---------- */
-    var SX=535, SY=640, R=510, VW=720, VH=1280;
+    var SX=537, SY=590, R=510, VW=720, VH=1280;
     var shVal=document.getElementById('shVal'), shRange=document.getElementById('shRange');
     var shArcOn=document.getElementById('shArcOn'), shBall=document.getElementById('shBall');
     var shMsg=document.getElementById('shMsg'), shSvg=document.getElementById('shSvg');
     var shImg=document.getElementById('shImg'), shImgB=document.getElementById('shImgB'), shTop=true, shCur=-1;
-    var SHFPS=24, SHFN=96;
+    var SHFPS=24, SHFN=57;
     /* [각도, 영상 시각(초)] — 영상에서 팔 각도를 0.1초 간격으로 재어 맞춘 표 */
-    var SHMAP=[[0,0.0],[10,0.33],[20,0.46],[30,0.58],[40,0.67],[50,0.75],[60,0.83],[70,0.92],[80,1.0],[90,1.04],[100,1.12],[110,1.21],[120,1.29],[130,1.42],[140,1.5],[150,1.67],[160,1.83],[170,2.08],[180,3.0]];
+    var SHMAP=[[0,0.0],[10,0.417],[20,0.5],[30,0.625],[40,0.708],[50,0.792],[60,0.875],[70,0.958],[80,1.042],[90,1.125],[100,1.208],[110,1.292],[120,1.375],[130,1.5],[140,1.625],[150,1.75],[160,1.917],[170,2.125],[180,2.333]];
     function shTime(a){
       for(var i=1;i<SHMAP.length;i++){
         if(a<=SHMAP[i][0]){
