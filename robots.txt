@@ -1,0 +1,30 @@
+# 영통비전재활의학과의원 (https://www.ahn-rm.co.kr/) robots.txt
+#
+# 주의: 이 파일은 운영 도메인(www.ahn-rm.co.kr) 루트에 배포했을 때 적용됩니다.
+#       시안 테스트 주소(appsintoss.github.io/yeongtong-vision/)는 페이지마다
+#       <meta name="robots" content="noindex, nofollow"> 로 검색 노출을 막아 두었습니다.
+#       정식 오픈 때 모든 페이지의 robots 메타를
+#       "index, follow, max-image-preview:large" 로 바꾸고 이 파일을 함께 올립니다.
+#       (절차: LAUNCH-CHECKLIST.md)
+#
+# 내부용 페이지(info.html: 병원 정보 확인 폼)는 검색에 올리지 않습니다.
+# AI 크롤러(GPTBot·ClaudeBot·PerplexityBot·Google-Extended·Yeti 등)는 병원 정책 확인 후 조정합니다.
+
+User-agent: *
+Allow: /
+Disallow: /info.html
+
+# AI 검색·크롤러 허용 (병원 정책 확인 항목)
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+User-agent: Google-Extended
+User-agent: Yeti
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /info.html
+
+Sitemap: https://www.ahn-rm.co.kr/sitemap.xml

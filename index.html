@@ -6,6 +6,9 @@
 <title>영통비전재활의학과의원 | 수원 영통 재활의학과 전문의 진료 · 도수치료 · 체외충격파</title>
 <meta name="description" content="영통역 1번 출구 도보 5분, 영통비전재활의학과의원. 36년 차 재활의학과 전문의가 목·허리 디스크, 어깨·무릎 통증, 수술 후 재활을 진찰합니다. 평일 20시까지 진료, 도수치료 관리급여 30분 본인부담 약 41,600원.">
 <meta name="theme-color" content="#ffffff">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="영통비전재활의학과의원 | 수원 영통 재활의학과">
 <meta property="og:description" content="36년 차 재활의학과 전문의 진료. 영통역 1번 출구 도보 5분. 평일 20시까지 진료합니다.">
@@ -18,10 +21,13 @@
 <meta name="twitter:description" content="36년 차 재활의학과 전문의 진료. 영통역 1번 출구 도보 5분. 평일 20시까지 진료합니다.">
 <meta name="twitter:image" content="https://www.ahn-rm.co.kr/og-image.jpg">
 <meta name="robots" content="noindex, nofollow">
+<!-- 정식 오픈 전환 안내 (시안 배포 전용) — appsintoss.github.io/yeongtong-vision/ 는 검색 차단(noindex, nofollow)을 유지합니다.
+     www.ahn-rm.co.kr 로 옮길 때 이 robots 메타를 <meta name="robots" content="index, follow, max-image-preview:large"> 로 바꾸고,
+     robots.txt · sitemap.xml · llms.txt 를 운영 도메인 루트에 올립니다. 절차는 LAUNCH-CHECKLIST.md 참고. -->
 <link rel="canonical" href="https://www.ahn-rm.co.kr/">
 <link rel="preload" as="image" href="img/hero.jpg">
 <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="assets/site.css?v=8">
+<link rel="stylesheet" href="assets/site.css?v=9">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -36,7 +42,7 @@
         "@id": "https://www.ahn-rm.co.kr/#clinic"
       },
       "datePublished": "2024-06-13",
-      "dateModified": "2026-11-27"
+      "dateModified": "2026-12-24"
     },
     {
       "@type": [
@@ -224,7 +230,7 @@
         "https://pf.kakao.com/_XLsbd"
       ],
       "employee": {
-        "@id": "https://www.ahn-rm.co.kr/#physician"
+        "@id": "https://www.ahn-rm.co.kr/#doctor"
       },
       "foundingDate": "2003-04-12",
       "availableService": [
@@ -247,11 +253,11 @@
           "@id": "https://www.ahn-rm.co.kr/#proc-iv"
         }
       ],
-      "dateModified": "2026-11-27"
+      "dateModified": "2026-12-24"
     },
     {
       "@type": "Physician",
-      "@id": "https://www.ahn-rm.co.kr/#physician",
+      "@id": "https://www.ahn-rm.co.kr/#doctor",
       "name": "안경모",
       "jobTitle": "대표원장",
       "hasCredential": {
@@ -568,8 +574,14 @@
         "@id": "https://www.ahn-rm.co.kr/#clinic"
       },
       "datePublished": "2024-06-13",
-      "dateModified": "2026-11-27",
-      "lastReviewed": "2026-11-27",
+      "dateModified": "2026-12-24",
+      "lastReviewed": "2026-12-24",
+      "reviewedBy": {
+        "@id": "https://www.ahn-rm.co.kr/#doctor"
+      },
+      "breadcrumb": {
+        "@id": "https://www.ahn-rm.co.kr/#breadcrumb"
+      },
       "audience": {
         "@type": "Patient"
       },
@@ -581,6 +593,18 @@
           ".faq-item dt"
         ]
       }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.ahn-rm.co.kr/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://www.ahn-rm.co.kr/"
+        }
+      ]
     }
   ]
 }
@@ -603,14 +627,15 @@
       </span>
     </a>
     <nav class="site-nav" id="nav" aria-label="주요 메뉴">
-      <a href="#doctor">병원소개</a>
-      <a href="#proc-manual">도수치료센터</a>
-      <a href="#symptom">통증클리닉</a>
-      <a href="#cond-post">교정클리닉</a>
-      <a href="#guide">시술프로그램</a>
-      <a href="#news">공지사항</a>
+      <a href="#doctor" data-nav="doctor">병원소개</a>
+      <a href="#proc-manual" data-nav="proc-manual">도수치료센터</a>
+      <a href="#symptom" data-nav="symptom">통증클리닉</a>
+      <a href="#guide" data-nav="guide">시술프로그램</a>
+      <a href="#news" data-nav="news">건강 칼럼</a>
+      <a href="#way" data-nav="way">오시는 길</a>
     </nav>
     <div class="head-cta">
+      <span class="open-badge" id="openBadge" hidden><i aria-hidden="true"></i><b>진료 중</b></span>
       <a class="btn-tel" href="tel:0312357719">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.5h3l1.5 4-2 1.4a12.5 12.5 0 0 0 5 5l1.4-2 4 1.5v3a2.6 2.6 0 0 1-2.9 2.6A16.6 16.6 0 0 1 4 5.9 2.6 2.6 0 0 1 6.6 3.5Z"/></svg>
         <span class="tel-label">031-235-7719</span>
@@ -631,9 +656,9 @@
           <path d="M9 16.6h3l1.6-3 2.4 5 1.8-3.4H23"/>
         </svg>
       </div>
-      <h1 class="hero-title">
-        <span class="hline"><span class="w"><span class="ch" style="--i:1">3</span><span class="ch" style="--i:2">6</span><span class="ch" style="--i:3">년</span></span> <span class="w"><span class="ch" style="--i:4">차</span></span> <span class="w"><span class="ch" style="--i:5">재</span><span class="ch" style="--i:6">활</span><span class="ch" style="--i:7">의</span><span class="ch" style="--i:8">학</span><span class="ch" style="--i:9">과</span></span> <span class="w"><span class="ch" style="--i:10">전</span><span class="ch" style="--i:11">문</span><span class="ch" style="--i:12">의</span></span></span>
-        <span class="hline"><span class="w"><span class="ch" style="--i:13">영</span><span class="ch" style="--i:14">통</span><span class="ch" style="--i:15">비</span><span class="ch" style="--i:16">전</span><span class="ch" style="--i:17">재</span><span class="ch" style="--i:18">활</span><span class="ch" style="--i:19">의</span><span class="ch" style="--i:20">학</span><span class="ch" style="--i:21">과</span><span class="ch" style="--i:22">의</span><span class="ch" style="--i:23">원</span></span></span>
+      <h1 class="hero-title" aria-label="36년 차 재활의학과 전문의, 영통비전재활의학과의원">
+        <span class="hline" aria-hidden="true"><span class="w"><span class="ch" style="--i:1">3</span><span class="ch" style="--i:2">6</span><span class="ch" style="--i:3">년</span></span> <span class="w"><span class="ch" style="--i:4">차</span></span> <span class="w"><span class="ch" style="--i:5">재</span><span class="ch" style="--i:6">활</span><span class="ch" style="--i:7">의</span><span class="ch" style="--i:8">학</span><span class="ch" style="--i:9">과</span></span> <span class="w"><span class="ch" style="--i:10">전</span><span class="ch" style="--i:11">문</span><span class="ch" style="--i:12">의</span></span></span>
+        <span class="hline" aria-hidden="true"><span class="w"><span class="ch" style="--i:13">영</span><span class="ch" style="--i:14">통</span><span class="ch" style="--i:15">비</span><span class="ch" style="--i:16">전</span><span class="ch" style="--i:17">재</span><span class="ch" style="--i:18">활</span><span class="ch" style="--i:19">의</span><span class="ch" style="--i:20">학</span><span class="ch" style="--i:21">과</span><span class="ch" style="--i:22">의</span><span class="ch" style="--i:23">원</span></span></span>
       </h1>
       <p class="hero-sub">
         <span>영통역 1번 출구에서 도보 5분</span>
@@ -686,6 +711,11 @@
             </div>
           </div>
           <p class="ck-msg" id="shMsg"></p>
+          <div class="ck-acts">
+            <a class="ck-act" href="#cond-shoulder">어깨 통증·오십견 안내 보기 →</a>
+            <a class="ck-act ck-act-tel" href="tel:0312357719">전화 상담 031-235-7719</a>
+          </div>
+          <span class="ck-hint" id="shHint" aria-hidden="true">← 슬라이더를 움직여 보세요 →</span>
           <input class="ck-slider" id="shRange" type="range" min="0" max="180" value="131" step="1" aria-label="팔을 올린 각도(도)">
         </article>
 
@@ -696,8 +726,18 @@
           <div class="ck-out"><b id="stVal">70</b><span>cm</span></div>
           <div class="ck-stage">
             <div class="ck-shwrap">
-              <video id="stVid" src="img/selfcheck/stride-walk.mp4" muted playsinline autoplay loop preload="auto" width="720" height="1280"></video>
+              <video class="st-vid" id="stVidShort" data-kind="short" src="img/selfcheck/stride-short.mp4" muted playsinline loop preload="auto" width="720" height="1280"></video>
+              <video class="st-vid" id="stVidMid" data-kind="mid" src="img/selfcheck/stride-mid.mp4" muted playsinline loop preload="auto" width="720" height="1280"></video>
+              <video class="st-vid is-on" id="stVidWalk" data-kind="walk" src="img/selfcheck/stride-walk.mp4" muted playsinline loop preload="auto" width="720" height="1280"></video>
+              <span class="ck-badge is-walk" id="stBadge">보통 보폭</span>
               <svg class="ck-svg" id="stSvg" viewBox="0 0 720 1280" role="img" aria-label="보폭 체크">
+                <g id="stBand" fill="none" stroke="#8794A8" stroke-width="3" stroke-dasharray="9 9">
+                  <line id="stBandL75" x1="0" y1="1120" x2="0" y2="1216"/>
+                  <line id="stBandL60" x1="0" y1="1120" x2="0" y2="1216"/>
+                  <line id="stBandR60" x1="0" y1="1120" x2="0" y2="1216"/>
+                  <line id="stBandR75" x1="0" y1="1120" x2="0" y2="1216"/>
+                </g>
+                <text id="stBandTxt" x="0" y="1104" text-anchor="middle" font-size="26" fill="#7E8BA0">보통 보폭 60~75cm</text>
                 <g stroke="#2563EB" stroke-width="4">
                   <line id="stRuleX1" x1="0" y1="1198" x2="0" y2="1230"/>
                   <line id="stRuleX2" x1="0" y1="1198" x2="0" y2="1230"/>
@@ -708,6 +748,10 @@
             </div>
           </div>
           <p class="ck-msg" id="stMsg"></p>
+          <div class="ck-acts">
+            <a class="ck-act" href="#cond-knee">무릎 관절염 안내 보기 →</a>
+            <a class="ck-act ck-act-tel" href="tel:0312357719">전화 상담 031-235-7719</a>
+          </div>
           <input class="ck-slider" id="stRange" type="range" min="20" max="80" value="70" step="1" aria-label="보폭(cm)">
         </article>
 
@@ -722,7 +766,10 @@
             <button type="button" class="lb-item" aria-pressed="false"><span class="lb-box" aria-hidden="true"></span><span>누워있다가 일어날 때 통증이 심해진다</span></button>
           </div>
           <p class="ck-msg" id="lbMsg"></p>
-          <a class="lb-cta" id="lbCta" href="tel:0312357719">전화 상담 031-235-7719</a>
+          <div class="lb-ctas" id="lbCta">
+            <a class="ck-act" href="#cond-neck">목·허리 디스크 안내 보기 →</a>
+            <a class="ck-act ck-act-tel" href="tel:0312357719">전화 상담 031-235-7719</a>
+          </div>
         </article>
       </div>
 
@@ -768,71 +815,99 @@
     }
     var shCalm=[], shPain=[];
     function shSrc(kind,i){ return 'img/selfcheck/shoulder-'+kind+'/f'+('00'+i).slice(-3)+'.webp'; }
-    var shCur=131, shTarget=131, shRaf=0;
+    var SH_SWITCH=135;    /* 0~135° 통증 영상 · 135° 초과 편안 영상 — 한 번에 한 영상만 그린다(이중 윤곽 없음) */
+    var SH_CALM_MAX=62;   /* 편안 영상 뒤쪽 눈감고 웃는 프레임은 쓰지 않는다 */
+    var shCur=131;
     function shDraw(){
       var av=shCur;
-      var fp=Math.round(shFrame(2,av)), fc=Math.round(shFrame(1,av));
-      var ip=shPain[Math.max(0,Math.min(SH_PAIN_N-1,fp))], ic=shCalm[Math.max(0,Math.min(SH_CALM_N-1,fc))];
-      if(ip && ip.complete && ip.naturalWidth){ shCtx.drawImage(ip,0,0,VW,VH); }
-      var mix=Math.max(0,Math.min(1,(av-120)/30));
-      if(mix>0 && ic && ic.complete && ic.naturalWidth){ shCtx.globalAlpha=mix; shCtx.drawImage(ic,0,0,VW,VH); shCtx.globalAlpha=1; }
+      var img=null;
+      if(av<=SH_SWITCH){
+        var fp=Math.max(0,Math.min(SH_PAIN_N-1,Math.round(shFrame(2,av))));
+        img=shPain[fp];
+      } else {
+        var fc=Math.max(0,Math.min(SH_CALM_MAX,Math.min(SH_CALM_N-1,Math.round(shFrame(1,av)))));
+        img=shCalm[fc];
+      }
+      if(img && img.complete && img.naturalWidth){ shCtx.drawImage(img,0,0,VW,VH); }
       var b=ptRad(av,R);
       shBall.setAttribute('cx',b[0].toFixed(1)); shBall.setAttribute('cy',b[1].toFixed(1));
       shArcOn.setAttribute('d', av<=0?'M 0 0':arcPath(0,av));
     }
     (function(){
       var left=SH_CALM_N+SH_PAIN_N;
-      function one(){ left--; if(!shRaf) shDraw(); }
+      function one(){ left--; shDraw(); }
       for(var i=0;i<SH_CALM_N;i++){ var im=new Image(); im.onload=one; im.onerror=one; im.src=shSrc('calm',i); shCalm.push(im); }
       for(var j=0;j<SH_PAIN_N;j++){ var im2=new Image(); im2.onload=one; im2.onerror=one; im2.src=shSrc('pain',j); shPain.push(im2); }
     })();
-    function shTick(){
-      shRaf=0;
-      shCur += (shTarget-shCur)*0.18;
-      if(Math.abs(shTarget-shCur)<0.25) shCur=shTarget;
-      shDraw();
-      if(shCur!==shTarget) shRaf=requestAnimationFrame(shTick);
+    function shText(a){
+      if(a>=150) return '귀 옆에서 머리 위까지 올라갑니다. 일상에서 팔을 높이 드는 동작은 대부분 가능한 각도예요.';
+      if(a>=120) return '눈높이를 넘어 귀 쪽으로 올라갑니다. 올릴 때 통증이나 힘 빠짐이 있다면 확인이 필요해요.';
+      if(a>=90) return '어깨에서 눈높이까지예요. 머리 감기·옷 갈아입기가 힘들어지는 구간이에요.';
+      if(a>=60) return '배에서 가슴 높이까지예요. 식탁·세면대는 닿아도 머리 쪽으로는 팔이 잘 안 올라가요.';
+      if(a>=30) return '허리 높이쯤이에요. 여기서 팔이 멈추거나, 어깨를 으쓱 들어 올리며 버티는 분들이 많아요.';
+      return '팔이 몸 옆에 붙어 있는 높이예요. 이 각도부터 팔이 안 올라가 힘들어하는 분들이 병원을 찾아요.';
     }
     function setSh(a){
       a=Math.max(0,Math.min(180,Math.round(a)));
-      shVal.textContent=a; shRange.value=a;
-      shTarget=a; if(!shRaf) shRaf=requestAnimationFrame(shTick);
-      var m;
-      if(a>=150) m='<strong>'+a+'도</strong> — 귀 옆~머리 위까지 올라갑니다. 일상에서 팔을 높이 드는 동작은 대부분 가능한 각도예요.';
-      else if(a>=120) m='<strong>'+a+'도</strong> — 눈높이를 넘어 귀 쪽으로 올라갑니다. 올릴 때 통증이나 힘 빠짐이 있다면 확인이 필요해요.';
-      else if(a>=90) m='<strong>'+a+'도</strong> — 어깨~눈높이예요. 머리 감기·옷 갈아입기가 힘들어지는 구간이에요.';
-      else if(a>=60) m='<strong>'+a+'도</strong> — 배~가슴 높이예요. 식탁·세면대는 닿아도 머리 쪽으로는 팔이 잘 안 올라가요.';
-      else if(a>=30) m='<strong>'+a+'도</strong> — 허리 높이쯤이에요. 여기서 팔이 멈추거나, 어깨를 으쓱 들어 올리며 버티는 분들이 많아요.';
-      else m='<strong>'+a+'도</strong> — 팔이 몸 옆에 붙어 있는 높이예요. 이 각도부터 팔이 안 올라가 힘들어하는 분들이 병원을 찾아요.';
-      shMsg.innerHTML=m;
+      shCur=a; shVal.textContent=a; shRange.value=a;
+      shDraw();
+      var t=shText(a);
+      shMsg.innerHTML='<strong>'+a+'도</strong> — '+t;
+      shRange.setAttribute('aria-valuetext', a+'도, '+t);
     }
-    shRange.addEventListener('input',function(){setSh(+shRange.value);});
+    function dropShHint(){ var hint=document.getElementById('shHint'); if(hint) hint.remove(); }
+    shRange.addEventListener('input',function(){ setSh(+shRange.value); dropShHint(); });
+    shRange.addEventListener('keydown',function(e){
+      dropShHint();
+      var k=e.key;
+      if(k==='ArrowLeft'||k==='ArrowDown'){ e.preventDefault(); setSh(+shRange.value-5); }
+      else if(k==='ArrowRight'||k==='ArrowUp'){ e.preventDefault(); setSh(+shRange.value+5); }
+      else if(k==='Home'){ e.preventDefault(); setSh(0); }
+      else if(k==='End'){ e.preventDefault(); setSh(180); }
+    });
     function angFromEvent(e){
       var r=shSvg.getBoundingClientRect(), sx=r.left+(SX/VW)*r.width, sy=r.top+(SY/VH)*r.height;
       var dx=e.clientX-sx, dy=e.clientY-sy;
       return Math.max(0,Math.min(180,Math.atan2(-dx,dy)*180/Math.PI));
     }
     var drag=false;
-    shSvg.addEventListener('pointerdown',function(e){drag=true; shSvg.setPointerCapture(e.pointerId); setSh(angFromEvent(e));});
+    shSvg.addEventListener('pointerdown',function(e){drag=true; shSvg.setPointerCapture(e.pointerId); setSh(angFromEvent(e)); dropShHint();});
     shSvg.addEventListener('pointermove',function(e){ if(drag) setSh(angFromEvent(e)); });
     shSvg.addEventListener('pointerup',function(){drag=false;});
     shSvg.addEventListener('pointercancel',function(){drag=false;});
     setSh(131);
+    window.setTimeout(dropShHint, 7000);
 
     /* ---------- 보폭 ---------- */
     var CX=369, PXCM=2.04;
     var stVal=document.getElementById('stVal'), stRange=document.getElementById('stRange');
     var stMsg=document.getElementById('stMsg');
     var rX1=document.getElementById('stRuleX1'), rX2=document.getElementById('stRuleX2'), rL=document.getElementById('stRuleL'), rT=document.getElementById('stRuleTxt');
-    var stVid=document.getElementById('stVid');
-    var ST_SRC={short:'img/selfcheck/stride-short.mp4',mid:'img/selfcheck/stride-mid.mp4',walk:'img/selfcheck/stride-walk.mp4'};
-    var stKind='walk';
+    var stVids={short:document.getElementById('stVidShort'),mid:document.getElementById('stVidMid'),walk:document.getElementById('stVidWalk')};
+    var stBadge=document.getElementById('stBadge');
+    var ST_RATE={short:0.85,mid:1.0,walk:1.15};
+    var stKind='walk', stInView=true;
+    function stPlay(){
+      Object.keys(stVids).forEach(function(k){
+        var v=stVids[k]; if(!v) return;
+        v.muted=true;
+        if(k===stKind && stInView){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
+        else v.pause();
+      });
+      var cur=stVids[stKind];
+      if(cur){ cur.playbackRate=ST_RATE[stKind]; }
+    }
     function stSetVid(cm){
-      if(!stVid) return;
       var k=cm<40?'short':(cm<58?'mid':'walk');
-      if(k===stKind) return;
-      stKind=k; stVid.src=ST_SRC[k]; stVid.load();
-      var q=stVid.play(); if(q&&q.catch) q.catch(function(){});
+      if(k!==stKind){
+        stKind=k;
+        Object.keys(stVids).forEach(function(key){ var v=stVids[key]; if(!v) return; v.className='st-vid'+(key===k?' is-on':''); });
+        var cur=stVids[k];
+        if(cur){ cur.playbackRate=ST_RATE[k]; try{ cur.currentTime=0; }catch(e){} }
+        stPlay();
+      }
+      var label=k==='short'?'짧은 보폭':(k==='mid'?'조금 짧은 보폭':'보통 보폭');
+      if(stBadge){ stBadge.textContent=label; stBadge.className='ck-badge is-'+k; }
     }
     function setSt(cm){
       cm=Math.max(20,Math.min(80,Math.round(cm)));
@@ -847,17 +922,25 @@
       else if(cm<58) m='<strong>'+cm+'cm</strong> — 조금 짧은 편이에요. 평소보다 보폭이 줄었다면 무릎·엉덩이 상태를 확인해 보세요.';
       else m='<strong>'+cm+'cm</strong> — 보통 성인 보폭은 60~75cm 안팎이에요.';
       stMsg.innerHTML=m;
+      stRange.setAttribute('aria-valuetext', m.replace(/<[^>]+>/g,''));
       stSetVid(cm);
     }
+    /* 보통 보폭 기준선(60~75cm) 자 표시 */
+    (function(){
+      var b=document.getElementById('stBand'); if(!b) return;
+      var xs={'stBandL60':CX-60*PXCM,'stBandL75':CX-75*PXCM,'stBandR60':CX+60*PXCM,'stBandR75':CX+75*PXCM};
+      Object.keys(xs).forEach(function(id){ var el=document.getElementById(id); if(el){ el.setAttribute('x1',xs[id].toFixed(1)); el.setAttribute('x2',xs[id].toFixed(1)); } });
+      var t=document.getElementById('stBandTxt'); if(t) t.setAttribute('x',CX.toFixed(1));
+    })();
     stRange.addEventListener('input',function(){setSt(+stRange.value);});
     setSt(70);
-    if(stVid){
-      stVid.muted=true;
-      var spp=stVid.play(); if(spp&&spp.catch) spp.catch(function(){});
-      if(window.IntersectionObserver){
-        new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ var q=stVid.play(); if(q&&q.catch) q.catch(function(){}); } else stVid.pause(); }); },{threshold:.15}).observe(stVid);
+    if(window.IntersectionObserver){
+      var stStage=document.querySelector('.st-vid').closest('.ck-shwrap');
+      if(stStage){
+        new IntersectionObserver(function(es){ es.forEach(function(e){ stInView=e.isIntersecting; stPlay(); }); },{threshold:.15}).observe(stStage);
       }
     }
+    stPlay();
   })();
   </script>
 
@@ -876,7 +959,7 @@
       else if(n===2) m='<strong>2개</strong> 해당 — 확인이 필요할 수 있어요. 진료를 받아 보시길 권해요.';
       else m='<strong>3개 모두</strong> 해당 — 여러 증상이 겹치면 확인이 필요해요. 전화로 문의해 보세요.';
       lbMsg.innerHTML=m;
-      lbCta.className=show?'lb-cta show':'lb-cta';
+      lbCta.className=show?'lb-ctas show':'lb-ctas';
       lbCta.setAttribute('aria-hidden', show?'false':'true');
       lbCta.tabIndex=show?0:-1;
     }
@@ -893,7 +976,7 @@
 
 
   <!-- 특별함 -->
-  <section class="sec" id="special">
+  <section class="sec sec-dark" id="special">
     <div class="wrap">
       <div class="sec-head rise">
         <h2>영통비전재활의학과의원의 특별함</h2>
@@ -904,6 +987,7 @@
           <div class="feat-ico">
             <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5v5a4.2 4.2 0 0 0 8.4 0v-5"/><path d="M10.2 12.7v2.6a4.4 4.4 0 0 0 8.8 0v-2.1"/><circle cx="19" cy="10.6" r="2.1"/><path d="M4.8 3.5h2.4M13.2 3.5h2.4"/></svg>
           </div>
+          <p class="feat-num">36<span>년 차</span></p>
           <h3>재활의학과 전문의 1:1 진료</h3>
           <p>36년 차 재활의학과 전문의가 직접 진찰하고 치료 방향을 정합니다.</p>
         </article>
@@ -911,6 +995,7 @@
           <div class="feat-ico">
             <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9v6M6.5 7v10M17.5 7v10M20.5 9v6M6.5 12h11"/></svg>
           </div>
+          <p class="feat-num">1:1</p>
           <h3>도수·운동치료 병행</h3>
           <p>통증 완화에서 끝내지 않고 재발을 줄이는 운동치료를 함께 진행합니다.</p>
         </article>
@@ -918,6 +1003,7 @@
           <div class="feat-ico">
             <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
           </div>
+          <p class="feat-num">20:00<span>까지</span></p>
           <h3>평일 야간 20시까지</h3>
           <p>월·화·목·금요일은 20시까지 진료해 퇴근 후에도 치료를 받을 수 있습니다.</p>
         </article>
@@ -925,6 +1011,7 @@
           <div class="feat-ico">
             <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6.5-5.2 6.5-10.2a6.5 6.5 0 1 0-13 0C5.5 15.8 12 21 12 21Z"/><circle cx="12" cy="10.4" r="2.4"/></svg>
           </div>
+          <p class="feat-num">400m<span>도보 5분</span></p>
           <h3>영통역 도보 5분</h3>
           <p>영통역 1번 출구에서 400m, 보보스프라자 4층에 있습니다.</p>
         </article>
@@ -1091,13 +1178,13 @@
                 <a class="g-item" href="img/g7.jpg" target="_blank" rel="noopener"><img src="img/g7.jpg" alt="대기 공간 소파와 조명" width="457" height="520" loading="lazy"></a>
               </div>
               <div class="g-set" aria-hidden="true">
-                <a class="g-item" href="img/g1.jpg" target="_blank" tabindex="-1" rel="noopener"><img src="img/g1.jpg" alt="" width="520" height="520" loading="lazy"></a>
-                <a class="g-item" href="img/g2.jpg" target="_blank" tabindex="-1" rel="noopener"><img src="img/g2.jpg" alt="" width="520" height="520" loading="lazy"></a>
-                <a class="g-item" href="img/g3.jpg" target="_blank" tabindex="-1" rel="noopener"><img src="img/g3.jpg" alt="" width="520" height="520" loading="lazy"></a>
-                <a class="g-item" href="img/g4.jpg" target="_blank" tabindex="-1" rel="noopener"><img src="img/g4.jpg" alt="" width="520" height="520" loading="lazy"></a>
-                <a class="g-item" href="img/g5.jpg" target="_blank" tabindex="-1" rel="noopener"><img src="img/g5.jpg" alt="" width="520" height="520" loading="lazy"></a>
-                <a class="g-item" href="img/g6.jpg" target="_blank" tabindex="-1" rel="noopener"><img src="img/g6.jpg" alt="" width="520" height="520" loading="lazy"></a>
-                <a class="g-item" href="img/g7.jpg" target="_blank" tabindex="-1" rel="noopener"><img src="img/g7.jpg" alt="" width="457" height="520" loading="lazy"></a>
+                <a class="g-item" href="img/g1.jpg" target="_blank" tabindex="-1" rel="noopener"><img src="img/g1.jpg" alt="접수·대기 공간 (복제)" width="520" height="520" loading="lazy"></a>
+                <a class="g-item" href="img/g2.jpg" target="_blank" tabindex="-1" rel="noopener"><img src="img/g2.jpg" alt="도수치료실 (복제)" width="520" height="520" loading="lazy"></a>
+                <a class="g-item" href="img/g3.jpg" target="_blank" tabindex="-1" rel="noopener"><img src="img/g3.jpg" alt="운동치료실 (복제)" width="520" height="520" loading="lazy"></a>
+                <a class="g-item" href="img/g4.jpg" target="_blank" tabindex="-1" rel="noopener"><img src="img/g4.jpg" alt="체외충격파·근골격 초음파 장비 (복제)" width="520" height="520" loading="lazy"></a>
+                <a class="g-item" href="img/g5.jpg" target="_blank" tabindex="-1" rel="noopener"><img src="img/g5.jpg" alt="수액·주사 치료실 (복제)" width="520" height="520" loading="lazy"></a>
+                <a class="g-item" href="img/g6.jpg" target="_blank" tabindex="-1" rel="noopener"><img src="img/g6.jpg" alt="도수치료 손 치료 장면 (복제)" width="520" height="520" loading="lazy"></a>
+                <a class="g-item" href="img/g7.jpg" target="_blank" tabindex="-1" rel="noopener"><img src="img/g7.jpg" alt="대기 공간 소파와 조명 (복제)" width="457" height="520" loading="lazy"></a>
               </div>
             </div>
           </div>
@@ -1112,21 +1199,21 @@
           </div>
           <div class="news">
             <a class="news-item" href="https://blog.naver.com/ahn-rm/224474206526" target="_blank" rel="noopener">
-              <span class="news-thumb"><img src="img/n1.jpg" alt="" width="180" height="180" loading="lazy"></span>
+              <span class="news-thumb"><img src="img/n1.jpg" alt="혈관 건강의 숨은 위험인자, 호모시스테인 칼럼 대표 이미지" width="180" height="180" loading="lazy"></span>
               <span class="news-body">
                 <span class="news-meta"><b>네이버 블로그</b><time datetime="2026-11-12">2026.11.12</time></span>
                 <span class="news-title">혈관 건강의 숨은 위험인자, 호모시스테인! 수치가 높아지는 원인과 관리 방법은?</span>
               </span>
             </a>
             <a class="news-item" href="https://blog.naver.com/ahn-rm/224438698105" target="_blank" rel="noopener">
-              <span class="news-thumb"><img src="img/n2.jpg" alt="" width="180" height="180" loading="lazy"></span>
+              <span class="news-thumb"><img src="img/n2.jpg" alt="부신피로의 주요 증상과 원인 칼럼 대표 이미지" width="180" height="180" loading="lazy"></span>
               <span class="news-body">
                 <span class="news-meta"><b>네이버 블로그</b><time datetime="2026-10-12">2026.10.12</time></span>
                 <span class="news-title">충분히 자도 피곤하다면? 부신피로의 주요 증상과 원인까지 알아보기</span>
               </span>
             </a>
             <a class="news-item" href="guide/turtle-neck.html">
-              <span class="news-thumb"><img src="img/n3.jpg" alt="" width="180" height="180" loading="lazy"></span>
+              <span class="news-thumb"><img src="img/n3.jpg" alt="일자목과 목디스크의 상관 관계 칼럼 대표 이미지" width="180" height="180" loading="lazy"></span>
               <span class="news-body">
                 <span class="news-meta"><b>건강 칼럼</b><time datetime="2026-09-03">2026.09.03</time></span>
                 <span class="news-title">일자목과 목디스크의 상관 관계는?</span>
@@ -1188,13 +1275,14 @@
           <h3>진료시간 <small>평일 야간진료 · 토요일 진료</small></h3>
           <p>대기 상황에 따라 접수와 진료가 조기 마감될 수 있습니다.</p>
         </div>
+        <p class="hours-status" id="hoursStatus" role="status" aria-live="polite"></p>
         <div class="hours-row">
           <div class="hrow" data-days="1,2,4,5"><span>평일 (월·화·목·금)</span><time>09:30 – 20:00</time></div>
           <div class="hrow" data-days="3"><span>수요일</span><time>14:00 – 19:00</time></div>
           <div class="hrow" data-days="6"><span>토요일</span><time>09:00 – 14:00</time></div>
           <div class="hrow"><span>점심시간</span><time>13:00 – 14:00</time></div>
         </div>
-        <p class="hours-note">일요일·공휴일은 휴진합니다. 토요일은 점심시간 없이 진료합니다.</p>
+        <p class="hours-note">일요일·공휴일은 휴진합니다. 토요일은 점심시간 없이 진료합니다. 공휴일·임시휴진은 방문 전 전화(031-235-7719)로 확인해 주세요.</p>
       </div>
 
       <div class="fee rise" id="fee">
@@ -1202,6 +1290,16 @@
           <h2>비급여 진료비용 안내</h2>
           <p>최종 변경일 2026-08-14 · 건강보험심사평가원 공개 자료</p>
         </div>
+        <div class="fee-tools" role="search">
+          <label class="sr" for="feeSearch">비급여 항목 검색</label>
+          <input type="search" id="feeSearch" placeholder="항목 검색 (예: 초음파, 진단서)" autocomplete="off">
+          <div class="fee-filter" role="group" aria-label="구분 필터">
+            <button type="button" class="is-on" data-kind="all" aria-pressed="true">전체</button>
+            <button type="button" data-kind="비급여" aria-pressed="false">비급여</button>
+            <button type="button" data-kind="제증명" aria-pressed="false">제증명</button>
+          </div>
+        </div>
+        <p class="fee-empty" id="feeEmpty" hidden>검색 결과가 없어요. 다른 단어로 찾아보세요.</p>
         <table class="fee-table">
           <caption class="sr">비급여 진료비용 및 제증명 수수료</caption>
           <thead>
@@ -1327,6 +1425,24 @@
         <h3>질환별 안내</h3>
         <p>통증이 생기는 부위와 원인에 따라 접근이 다릅니다.</p>
       </div>
+      <nav class="sub-links rise" aria-label="주제별 안내 페이지">
+        <a href="about.html">병원 소개 · 의료진</a>
+        <a href="treatment/manual.html">도수재활치료</a>
+        <a href="treatment/eswt.html">체외충격파치료</a>
+        <a href="treatment/prolo.html">초음파 유도 증식치료</a>
+        <a href="treatment/c-arm.html">컴퓨터영상유도 주사치료</a>
+        <a href="treatment/spray.html">신장분사치료</a>
+        <a href="treatment/iv.html">수액 클리닉</a>
+        <a href="condition/neck-back.html">목·허리 디스크</a>
+        <a href="condition/shoulder.html">어깨 통증·오십견</a>
+        <a href="condition/knee.html">무릎 관절염</a>
+        <a href="condition/foot.html">족저근막염</a>
+        <a href="condition/elbow-wrist.html">팔꿈치·손목 통증</a>
+        <a href="condition/post-op.html">수술 후·교통사고 후유증</a>
+        <a href="fees.html">비급여 진료비용</a>
+        <a href="visit.html">진료시간 · 오시는 길</a>
+        <a href="faq.html">자주 묻는 질문</a>
+      </nav>
       <div class="cond-grid rise">
         <article class="cond" id="cond-neck">
           <h3 class="cond-name">목·허리 디스크</h3>
@@ -1372,48 +1488,53 @@
         <h2>자주 묻는 질문</h2>
         <p>방문 전에 많이 확인하시는 내용을 모았습니다.</p>
       </div>
+      <div class="faq-tools" role="search">
+        <label class="sr" for="faqSearch">자주 묻는 질문 검색</label>
+        <input type="search" id="faqSearch" placeholder="질문 검색 (예: 주차, 도수치료)" autocomplete="off">
+      </div>
+      <p class="faq-empty" id="faqEmpty" hidden>검색한 질문이 없어요. 다른 단어로 찾아보세요.</p>
       <dl class="faq">
-        <div class="faq-item is-open rise">
+        <div class="faq-item is-open rise" id="faq-visit">
           <dt>예약 없이 방문해도 진료를 받을 수 있나요?</dt>
           <dd>예약 없이 방문하셔도 진료와 치료를 받으실 수 있습니다. 대기 시간을 줄이시려면 방문 전 전화(031-235-7719)로 시간대를 문의해 주세요.</dd>
         </div>
-        <div class="faq-item rise">
+        <div class="faq-item rise" id="faq-manual-fee">
           <dt>도수치료는 지금도 비급여인가요?</dt>
           <dd>2026년 7월 1일부터 도수치료가 관리급여로 전환되었습니다. 질환 치료 목적의 도수치료는 건강보험이 적용되어 30분 기준 본인부담 약 41,600원이며, 주 2회·연 15회(수술이나 골절 등은 연 24회) 범위에서 인정됩니다.</dd>
         </div>
-        <div class="faq-item rise">
+        <div class="faq-item rise" id="faq-manual-first">
           <dt>도수치료를 받으려면 먼저 무엇을 해야 하나요?</dt>
           <dd>관리급여 대상 여부는 진찰과 기본 물리치료(2주·4회)를 먼저 받은 뒤 판단합니다. 방문하시면 원장 진찰 후 치료 계획과 본인부담금을 함께 안내드립니다.</dd>
         </div>
-        <div class="faq-item rise">
+        <div class="faq-item rise" id="faq-evening">
           <dt>평일 저녁에도 치료를 받을 수 있나요?</dt>
           <dd>월·화·목·금요일은 20시까지 진료하며 야간에도 도수·운동치료를 진행합니다. 다만 대기 상황에 따라 접수가 조기 마감될 수 있으니 방문 전 전화로 확인해 주세요.</dd>
         </div>
-        <div class="faq-item rise">
+        <div class="faq-item rise" id="faq-wednesday">
           <dt>수요일은 몇 시부터 진료하나요?</dt>
           <dd>수요일은 14시부터 19시까지 오후 진료만 합니다. 수요일 오전에는 진료하지 않으니 방문 시간에 유의해 주세요.</dd>
         </div>
-        <div class="faq-item rise">
+        <div class="faq-item rise" id="faq-parking">
           <dt>건물 주차는 어떻게 하나요?</dt>
           <dd>보보스프라자 건물 주차장을 이용하실 수 있습니다. 만차이거나 주차 조건이 궁금하시면 방문 전 전화(031-235-7719)로 확인해 주세요.</dd>
         </div>
-        <div class="faq-item rise">
+        <div class="faq-item rise" id="faq-symptoms">
           <dt>어떤 증상으로 방문하면 되나요?</dt>
           <dd>목·허리 디스크, 어깨 통증과 오십견, 무릎 관절염, 족저근막염, 팔꿈치·손목 통증, 수술 후 재활, 교통사고 후유증, 체형·자세 교정까지 근골격계 통증 전반을 진료합니다.</dd>
         </div>
-        <div class="faq-item rise">
+        <div class="faq-item rise" id="faq-rehab-vs-ortho">
           <dt>재활의학과와 정형외과는 무엇이 다른가요?</dt>
           <dd>재활의학과는 수술보다 비수술 치료를 중심으로 통증의 원인과 움직임을 평가하고, 도수치료·운동치료로 기능을 회복시키는 진료를 합니다. 정형외과는 골절·인대 손상 등 수술적 치료와 영상 검사를 중심으로 보는 경우가 많습니다. 같은 증상이라도 필요한 진료가 달라 두 과를 함께 이용하시는 분도 있으며, 어떤 진료가 맞는지는 진찰 후 안내드립니다.</dd>
         </div>
-        <div class="faq-item rise">
+        <div class="faq-item rise" id="faq-auto-insurance">
           <dt>교통사고 후유증도 자동차보험으로 진료받을 수 있나요?</dt>
           <dd>교통사고 후유증으로 자동차보험 진료를 원하시면 방문 전 전화(031-235-7719)로 사고 접수 여부와 보험사 정보를 알려 주세요. 자동차보험 진료는 사고 접수와 보험사 확인 절차가 필요해 접수 가능 여부와 본인부담금이 달라질 수 있습니다. 진찰 후 치료 계획과 함께 안내드립니다.</dd>
         </div>
-        <div class="faq-item rise">
+        <div class="faq-item rise" id="faq-first-visit">
           <dt>초진은 얼마나 걸리나요?</dt>
           <dd>초진은 진찰과 필요한 검사, 물리치료·도수치료를 포함해 1시간 안팎이 걸리는 경우가 많습니다. 검사 항목과 대기 상황에 따라 달라질 수 있어, 시간을 정해 두셨다면 방문 전 전화(031-235-7719)로 문의해 주세요.</dd>
         </div>
-        <div class="faq-item rise">
+        <div class="faq-item rise" id="faq-station">
           <dt>영통역에서 걸어서 갈 수 있나요?</dt>
           <dd>영통역 1번 출구에서 도보 약 5분(400m) 거리이며, 청명역 3번 출구에서는 도보 약 8분입니다. 주소는 봉영로 1612 보보스프라자 4층 407호입니다.</dd>
         </div>
@@ -1436,7 +1557,7 @@
         <a href="#news">건강 칼럼</a>
         <a href="#way">오시는 길</a>
         <a href="#fee">비급여 진료비용</a>
-        <a href="/privacy">개인정보처리방침</a>
+        <a href="privacy.html">개인정보처리방침</a>
       </div>
     </div>
     <p class="foot-legal">
@@ -1581,18 +1702,152 @@
     }
   }
 
-  try {
-    var names = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-    var short = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', weekday: 'short' }).format(new Date());
-    var today = names.indexOf(short);
-    if (today > -1) {
-      document.querySelectorAll('.hrow[data-days]').forEach(function (row) {
-        if (row.getAttribute('data-days').split(',').indexOf(String(today)) > -1) {
-          row.classList.add('is-today');
+  // 스크롤 중 현재 섹션 메뉴 강조 (IntersectionObserver)
+  var navMap = {};
+  document.querySelectorAll('.site-nav a[data-nav]').forEach(function (a) { navMap[a.getAttribute('data-nav')] = a; });
+  var activeNav = null;
+  function setActiveNav(id) {
+    if (id === activeNav) return;
+    activeNav = id;
+    Object.keys(navMap).forEach(function (k) { navMap[k].classList.toggle('is-active', k === id); });
+  }
+  var secEls = ['#doctor', '#proc-manual', '#symptom', '#guide', '#news', '#way'].map(function (s) { return document.querySelector(s); }).filter(Boolean);
+  if ('IntersectionObserver' in window && secEls.length) {
+    var inBand = {};
+    var navIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { inBand[en.target.id] = en.isIntersecting; });
+      var best = null, bestGap = Infinity, mid = window.innerHeight * 0.42;
+      secEls.forEach(function (el) {
+        if (inBand[el.id]) {
+          var gap = Math.abs(el.getBoundingClientRect().top - mid);
+          if (gap < bestGap) { bestGap = gap; best = el.id; }
         }
       });
+      setActiveNav(best);
+    }, { rootMargin: '-38% 0px -52% 0px', threshold: 0 });
+    secEls.forEach(function (el) { navIO.observe(el); });
+  }
+
+  // 모바일 하단 고정 바: 히어로 버튼이 보이는 동안 숨김
+  var mbar = document.querySelector('.mbar');
+  var heroActs = document.querySelector('.hero-acts');
+  if (mbar && heroActs && 'IntersectionObserver' in window) {
+    var heroIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        mbar.classList.toggle('is-hidden', en.isIntersecting);
+        mbar.setAttribute('aria-hidden', en.isIntersecting ? 'true' : 'false');
+      });
+    }, { threshold: 0.05 });
+    heroIO.observe(heroActs);
+  }
+
+  // 오늘 진료 상태 (한국시간 기준 · 공휴일 목록 holidays.json)
+  var names = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  var kstNow = new Date(Date.now() + 9 * 60 * 60 * 1000);
+  var today = kstNow.getUTCDay();
+  var mins = kstNow.getUTCHours() * 60 + kstNow.getUTCMinutes();
+  var ymd = kstNow.toISOString().slice(0, 10);
+  document.querySelectorAll('.hrow[data-days]').forEach(function (row) {
+    if (row.getAttribute('data-days').split(',').indexOf(String(today)) > -1) { row.classList.add('is-today'); }
+  });
+  function applyClinicState(holidays) {
+    var state = '', isHoliday = (holidays || []).indexOf(ymd) > -1;
+    var open = null, close = null;
+    if (today === 0) { state = '오늘 휴진'; }
+    else if (isHoliday) { state = '오늘 휴진 (공휴일)'; }
+    else if (today === 3) { open = 14 * 60; close = 19 * 60; }
+    else if (today === 6) { open = 9 * 60; close = 14 * 60; }
+    else { open = 9 * 60 + 30; close = 20 * 60; }
+    var live = '';
+    if (open !== null) {
+      var hhmm = function (m) { return ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + (m % 60)).slice(-2); };
+      if (mins < open) { state = '진료 시작 전 · ' + hhmm(open) + ' 시작'; }
+      else if (mins >= close) { state = '오늘 진료 종료'; }
+      else if (today !== 3 && today !== 6 && mins >= 13 * 60 && mins < 14 * 60) { state = '점심시간 · 14:00 재개'; }
+      else { state = '진료 중 · ' + hhmm(close) + ' 마감'; live = state; }
     }
-  } catch (err) {}
+    var st = document.getElementById('hoursStatus');
+    if (st) {
+      st.textContent = state + ' (한국시간 ' + ('0' + (kstNow.getUTCHours())).slice(-2) + ':' + ('0' + kstNow.getUTCMinutes()).slice(-2) + ' 기준)';
+      st.className = 'hours-status' + (live ? ' is-live' : '');
+    }
+    var badge = document.getElementById('openBadge');
+    if (badge) {
+      if (live) { badge.hidden = false; badge.querySelector('b').textContent = live; }
+      else { badge.hidden = true; }
+    }
+  }
+  applyClinicState([]);
+  fetch('holidays.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) {
+    applyClinicState((j && j.holidays) || []);
+  }).catch(function () {});
+
+  // 비급여표 검색·필터
+  var feeSearch = document.getElementById('feeSearch');
+  var feeEmpty = document.getElementById('feeEmpty');
+  var feeKind = 'all';
+  var feeRows = Array.prototype.slice.call(document.querySelectorAll('.fee-table tbody tr'));
+  function applyFeeFilter() {
+    if (!feeRows.length) return;
+    var q = (feeSearch && feeSearch.value || '').trim().toLowerCase();
+    var shown = 0;
+    feeRows.forEach(function (tr) {
+      var txt = tr.textContent.toLowerCase();
+      var kindCell = tr.querySelector('td.kind');
+      var kind = kindCell ? kindCell.textContent.trim() : '';
+      var ok = (!q || txt.indexOf(q) > -1) && (feeKind === 'all' || kind === feeKind);
+      tr.hidden = !ok;
+      if (ok) shown++;
+    });
+    if (feeEmpty) feeEmpty.hidden = shown > 0;
+  }
+  if (feeSearch) feeSearch.addEventListener('input', applyFeeFilter);
+  document.querySelectorAll('.fee-filter button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      feeKind = b.getAttribute('data-kind');
+      document.querySelectorAll('.fee-filter button').forEach(function (x) {
+        var on = x === b; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      applyFeeFilter();
+    });
+  });
+
+  // FAQ 검색 · 해시 링크
+  var faqSearch = document.getElementById('faqSearch');
+  var faqEmpty = document.getElementById('faqEmpty');
+  var faqItems = Array.prototype.slice.call(document.querySelectorAll('.faq-item'));
+  function applyFaqFilter() {
+    var q = (faqSearch && faqSearch.value || '').trim().toLowerCase();
+    var shown = 0;
+    faqItems.forEach(function (it) {
+      var ok = !q || it.textContent.toLowerCase().indexOf(q) > -1;
+      it.hidden = !ok; if (ok) shown++;
+    });
+    if (faqEmpty) faqEmpty.hidden = shown > 0;
+  }
+  if (faqSearch) faqSearch.addEventListener('input', applyFaqFilter);
+  function openFaqFromHash() {
+    var id = (location.hash || '').replace('#', '');
+    if (!id) return;
+    var item = document.getElementById(id);
+    if (item && item.classList.contains('faq-item')) {
+      item.classList.add('is-open');
+      var dt = item.querySelector('dt'); if (dt) dt.setAttribute('aria-expanded', 'true');
+      window.setTimeout(function () { item.scrollIntoView({ block: 'center' }); }, 60);
+    }
+  }
+  faqItems.forEach(function (it) {
+    var dt = it.querySelector('dt'); if (!dt) return;
+    dt.addEventListener('click', function () {
+      window.setTimeout(function () {
+        if (it.classList.contains('is-open') && it.id && history.replaceState) {
+          history.replaceState(null, '', '#' + it.id);
+        }
+      }, 0);
+    });
+  });
+  window.addEventListener('hashchange', openFaqFromHash);
+  openFaqFromHash();
 })();
 </script>
 

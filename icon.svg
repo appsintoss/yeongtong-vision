@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="영통비전재활의학과의원">
+  <rect width="64" height="64" rx="14" fill="#C8102E"/>
+  <g transform="scale(2)" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M16 27s-9-5.7-9-11.7A4.9 4.9 0 0 1 16 12a4.9 4.9 0 0 1 9 3.3C25 21.3 16 27 16 27Z"/>
+    <path d="M9 16.6h3l1.6-3 2.4 5 1.8-3.4H23"/>
+  </g>
+</svg>

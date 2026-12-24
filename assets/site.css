@@ -390,8 +390,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .site-nav a::after{display:none}
   .head-cta .btn-tel{height:42px;padding:0 16px;font-size:14px}
   .head-cta .btn-tel svg{width:15px;height:15px}
-  .mbar{display:grid}
-  body{padding-bottom:62px}
+  .mbar{display:grid;transition:transform .28s ease}
+  .mbar.is-hidden{transform:translateY(115%);visibility:hidden}
+  body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
   .hero{min-height:auto;padding:0}
   .hero-in{padding:64px 24px 88px}
   .sec,.sec-tight{padding:78px 0}
@@ -431,11 +432,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .sec-head p{font-size:15px}
   .feat-grid{grid-template-columns:1fr;gap:12px;margin-top:36px}
   .feat{padding:24px 22px}
-  .tile-grid{margin-top:36px;grid-template-columns:repeat(3,1fr);gap:8px}
-  .tile{padding:10px 6px;gap:9px;border-radius:10px}
-  .tile b{font-size:12.5px}
-  .tile-ico{width:24px;height:24px}
-  .tile em{display:none}
+  .tile-grid{margin-top:36px;grid-template-columns:repeat(2,1fr);gap:10px}
+  .tile{padding:14px 10px;gap:8px;border-radius:12px;aspect-ratio:auto;min-height:132px}
+  .tile b{font-size:15px}
+  .tile-ico{width:34px;height:34px;padding:7px}
+  .tile em{display:block;max-height:none;margin-top:0;font-size:12.5px;color:var(--muted)}
   .doc-name strong{font-size:38px}
   .doc-cv li{font-size:14.5px}
   .clinic-cap b{font-size:19px}
@@ -448,15 +449,17 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .news-thumb{width:48px;height:48px}
   .hours-row{grid-template-columns:1fr 1fr}
   .hrow time{font-size:23px}
-  .fee-table{display:block;width:100%;font-size:14px}
-  .fee-table tbody{display:block}
+  .fee-table{display:block;width:100%;font-size:14px;margin-top:14px}
+  .fee-table tbody{display:grid;gap:10px}
   .fee-table thead{display:none}
-  .fee-table tbody tr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:3px 12px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .fee-table tbody tr{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:baseline;padding:14px 16px;border:1px solid var(--line2);border-radius:12px;background:#fff}
+  .fee-table tbody tr[hidden]{display:none}
+  .fee-table tbody tr:hover{background:#fff}
   .fee-table th,.fee-table td{padding:0;border:0}
-  .fee-table td.item{font-size:15px}
-  .fee-table td.amount{text-align:right;font-size:14.5px}
-  .fee-table td.kind{display:none}
-  .fee-table td:last-child{flex:1 1 100%;margin-top:3px;font-size:12.5px;color:var(--muted)}
+  .fee-table td.item{grid-column:1;grid-row:1;font-size:15.5px}
+  .fee-table td.amount{grid-column:2;grid-row:1;text-align:right;font-size:15px;font-weight:700}
+  .fee-table td.kind{grid-column:1;grid-row:2;display:inline-block;justify-self:start;padding:1px 8px;border:1px solid var(--line);border-radius:999px;font-size:11.5px;font-weight:600;color:var(--muted)}
+  .fee-table td:last-child{grid-column:1/-1;grid-row:3;margin-top:5px;font-size:12.5px;color:var(--muted)}
   .fee-note{padding:20px}
   .proc{padding:26px 22px}
   .cond{padding:24px 22px}
@@ -550,7 +553,165 @@ html.is-locked,body.is-locked{overflow:hidden}
 .ck-stage svg.ck-svg{border-radius:20px;overflow:hidden;background:#D6D8DB}
 
 .ck-shwrap{position:relative;width:100%;max-width:300px;aspect-ratio:720/1280;border-radius:20px;overflow:hidden;background:#D6D8DB}
-.ck-shwrap video,.ck-shwrap img,.ck-shwrap canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:opacity .12s linear}
-.ck-shwrap img{opacity:0}
-.ck-shwrap img#shImg{opacity:1}
+.ck-shwrap video,.ck-shwrap canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ck-shwrap video.st-vid{display:none}
+.ck-shwrap video.st-vid.is-on{display:block}
 .ck-shwrap svg.ck-svg{position:absolute;inset:0;width:100%;height:100%;max-width:none;border-radius:0;background:transparent}
+
+
+/* ============================================================
+   v11 (2026-12-24) — 러버블 수정 지시서 16개 항목 + 내 몸 체크 보완
+   ============================================================ */
+
+/* 특별함: 진한 남색 1회 + 숫자 강조 */
+.sec-dark{background:#0F172A;color:#fff;position:relative;overflow:hidden}
+.sec-dark::before{content:"";position:absolute;inset:0;background:radial-gradient(620px 320px at 86% 0%,rgba(200,16,46,.30),rgba(200,16,46,0) 70%);pointer-events:none}
+.sec-dark .wrap{position:relative}
+.sec-dark .sec-head h2{color:#fff}
+.sec-dark .sec-head p{color:rgba(255,255,255,.72)}
+.sec-dark .feat{background:rgba(255,255,255,.055);border-color:rgba(255,255,255,.15)}
+.sec-dark .feat:hover{background:rgba(255,255,255,.09);border-color:#F8717F;box-shadow:0 20px 44px rgba(0,0,0,.35)}
+.sec-dark .feat-ico{background:rgba(200,16,46,.26);margin-bottom:16px}
+.sec-dark .feat:hover .feat-ico{background:rgba(200,16,46,.42)}
+.sec-dark .feat-ico svg{stroke:#FF8C99}
+.sec-dark .feat h3{color:#fff}
+.sec-dark .feat p{color:rgba(255,255,255,.68)}
+.feat-num{font-size:40px;font-weight:800;letter-spacing:-0.05em;line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+.feat-num span{margin-left:5px;font-size:14.5px;font-weight:700;letter-spacing:-0.02em;color:rgba(255,255,255,.62)}
+.feat-num + h3{margin-top:14px}
+
+/* 진료 분야 타일: 아이콘 원형 배경·대표 증상 노출·hover */
+.tile-ico{width:32px;height:32px;padding:6px;border-radius:50%;background:#FDF3F5;color:var(--red)}
+.tile em{max-height:none;overflow:visible;margin-top:0;color:var(--muted2)}
+.tile:hover,.tile:focus-visible,.tile.is-on{transform:translateY(-2px);border-color:var(--red);background:#FDF5F6}
+.tile:hover em{color:var(--muted)}
+.tile-more .tile-ico{display:none}
+
+/* 주제별 페이지 링크 */
+.sub-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px;padding-top:26px;border-top:1px solid var(--line2)}
+.sub-links a{padding:8px 13px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:13.5px;font-weight:600;color:var(--ink2);letter-spacing:-0.01em;transition:border-color .2s,color .2s,background .2s}
+.sub-links a:hover{border-color:var(--red);color:var(--red);background:#FDF5F6}
+
+/* 헤더 진료중 배지 */
+.open-badge{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;border-radius:999px;background:#EAF7EF;border:1px solid #BFE3CC;color:#0F6B45;font-size:12.5px;font-weight:700;letter-spacing:-0.01em;white-space:nowrap}
+.open-badge i{width:7px;height:7px;border-radius:50%;background:#12A564;box-shadow:0 0 0 3px rgba(18,165,100,.18)}
+.open-badge b{font-weight:700}
+.open-badge[hidden]{display:none}
+@media (max-width:1080px){.open-badge{display:none}}
+.hours-status{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:13.5px;font-weight:700;color:var(--ink2);letter-spacing:-0.02em}
+.hours-status.is-live{border-color:#BFE3CC;background:#EAF7EF;color:#0F6B45}
+.hours-status:empty{display:none}
+
+/* 비급여 검색·필터 · FAQ 검색 */
+.fee-tools,.faq-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
+.fee-tools input,.faq-tools input{flex:1 1 220px;min-width:0;height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-size:15px;color:var(--ink)}
+.fee-tools input:focus,.faq-tools input:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(200,16,46,.12)}
+.fee-filter{display:flex;gap:6px}
+.fee-filter button{height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-size:13.5px;font-weight:700;color:var(--muted);cursor:pointer}
+.fee-filter button.is-on{border-color:var(--red);background:#FDF3F5;color:var(--red)}
+.fee-empty,.faq-empty{margin-top:12px;font-size:14px;color:var(--muted)}
+.faq-tools{max-width:560px;margin-left:auto;margin-right:auto}
+.faq-tools input{width:100%;flex:1 1 100%}
+.fee-table tbody tr[hidden],.faq-item[hidden]{display:none}
+
+/* 내 몸 체크: CTA · 힌트 · 배지 · 컴팩트 높이 */
+.ck-acts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px}
+.ck-act{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 14px;border:1.5px solid var(--line);border-radius:999px;background:#fff;font-size:13.5px;font-weight:700;color:var(--ink2);letter-spacing:-0.01em;text-decoration:none;transition:border-color .2s,color .2s,background .2s}
+.ck-act:hover{border-color:var(--red);color:var(--red);background:#FDF5F6}
+.ck-act-tel{border-color:var(--red);background:var(--red);color:#fff}
+.ck-act-tel:hover{background:var(--red-dark);border-color:var(--red-dark);color:#fff}
+.lb-ctas{display:none;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px auto 0}
+.lb-ctas.show{display:flex}
+.ck-hint{display:block;margin:10px 0 -4px;text-align:center;font-size:12.5px;font-weight:700;color:var(--red);animation:ckHint 1.1s ease 0.9s 2 both}
+@keyframes ckHint{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.ck-badge{position:absolute;left:10px;top:10px;z-index:3;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.94);border:1px solid var(--line);font-size:12px;font-weight:800;letter-spacing:-0.01em;color:var(--ink2)}
+.ck-badge.is-short{background:#FDECEC;border-color:#F3B8B8;color:#B42318}
+.ck-badge.is-mid{background:#FFF4E5;border-color:#F2D19B;color:#8A4B0F}
+.ck-badge.is-walk{background:#EAF7EF;border-color:#BFE3CC;color:#0F6B45}
+@media (max-width:720px){
+  .ck{padding:30px 0 34px}
+  .ck-wrap{padding:0 14px}
+  .ck-head{margin-bottom:16px}
+  .ck-head h2{font-size:22px}
+  .ck-head p{margin-top:8px;font-size:14px}
+  .ck-grid{gap:14px}
+  .ck-card{padding:18px 16px 16px;border-radius:16px}
+  .ck-card h3{font-size:18px}
+  .ck-card .ck-sub{margin-top:4px;font-size:13px}
+  .ck-out{margin:2px 0 4px}
+  .ck-out b{font-size:38px}
+  .ck-out span{font-size:15px}
+  .ck-stage{padding:2px 0}
+  .ck-shwrap{height:min(36svh,300px);width:auto;aspect-ratio:720/1280;max-width:100%;margin:0 auto}
+  .ck-msg{font-size:14px;min-height:0;line-height:1.55}
+  .ck-acts{margin-top:8px;gap:6px}
+  .ck-act{min-height:38px;padding:7px 11px;font-size:12.5px}
+  .ck-slider{margin-top:8px}
+  .ck-hint{margin-top:8px}
+}
+@media (prefers-reduced-motion:reduce){
+  .ck-hint{display:none}
+}
+
+/* 서브페이지 공통 (treatment/* · condition/* · about · fees · visit · faq · privacy) */
+.sub-hero{padding:120px 0 26px;background:#fff;border-bottom:1px solid var(--line2)}
+.sub-hero .crumb{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+.sub-hero .crumb a:hover{color:var(--red)}
+.sub-hero .crumb .sep{color:#B8BEC7}
+.sub-hero h1{margin-top:14px;font-size:clamp(25px,3.2vw,38px);font-weight:800;letter-spacing:-0.04em;line-height:1.3;text-wrap:balance}
+.sub-hero .sub-lead{margin-top:12px;max-width:720px;font-size:16px;color:var(--muted);line-height:1.75}
+.sub-hero .sub-meta{margin-top:12px;font-size:13px;color:var(--muted2)}
+.sub-hero .sub-meta b{color:var(--ink2);font-weight:600}
+.sub-sec{padding:52px 0 72px}
+.sub-sec .wrap{max-width:860px}
+.sub-body{font-size:16.5px;color:var(--ink2);line-height:1.8}
+.sub-body p + p{margin-top:14px}
+.sub-body h2{margin:34px 0 12px;font-size:22px;font-weight:800;letter-spacing:-0.03em}
+.sub-body h3{margin:26px 0 10px;font-size:18px;font-weight:700;letter-spacing:-0.02em}
+.sub-body ul{display:grid;gap:6px;margin-top:10px}
+.sub-body ul li{position:relative;padding-left:14px}
+.sub-body ul li::before{content:"";position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:var(--red)}
+.sub-card{border:1px solid var(--line2);border-radius:16px;background:#fff;padding:28px 26px}
+.sub-card + .sub-card{margin-top:16px}
+.sub-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.sub-cta a{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:10px;font-size:15px;font-weight:700;letter-spacing:-0.02em;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.sub-cta a.primary{background:var(--red);border-color:var(--red);color:#fff}
+.sub-cta a.kakao{background:#FEE500;border-color:#FEE500;color:#3C1E1E}
+.related{margin-top:30px;padding-top:24px;border-top:1px solid var(--line2)}
+.related h2{font-size:16px;font-weight:700;letter-spacing:-0.02em;margin-bottom:12px}
+.related ul{display:grid;gap:8px}
+.related a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;border:1px solid var(--line);border-radius:11px;font-size:14.5px;font-weight:600;color:var(--ink2);transition:border-color .2s,color .2s,background .2s}
+.related a:hover{border-color:var(--red);color:var(--red);background:#FDF5F6}
+.related a span{color:var(--red);font-weight:700}
+.draft-note{margin-bottom:18px;padding:14px 16px;border:1px solid #F5D9BE;border-radius:12px;background:#FFF8F3;font-size:14px;line-height:1.7;color:#6B4A24}
+.draft-note b{display:block;color:#8A4B0F;margin-bottom:3px}
+.policy h2{margin-top:30px;font-size:19px}
+.policy table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14.5px}
+.policy th,.policy td{padding:11px 12px;border:1px solid var(--line);text-align:left;vertical-align:top}
+.policy th{background:#FAFBFC;font-weight:600;color:var(--muted);white-space:nowrap}
+@media (max-width:700px){
+  .sub-hero{padding:96px 0 20px}
+  .sub-sec{padding:34px 0 52px}
+  .sub-card{padding:20px 16px}
+  .sub-body{font-size:15.5px}
+  .policy th{white-space:normal}
+}
+
+/* 모션 줄이기: 전체 모션 끔 (#16) */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
+  .g-track{animation:none !important}
+}
+
+/* v11 보완: 서브페이지 여백·메타 */
+.sub-meta{margin-top:12px;font-size:13px;color:var(--muted2);line-height:1.6}
+.sub-meta b{color:var(--ink2);font-weight:600}
+.sub-sec .fee{margin-top:0}
+.sub-sec .hours{margin-top:40px}
+.sub-sec .way h2{font-size:clamp(23px,2.4vw,30px)}
+.sub-sec .doc{gap:44px}
+.sub-sec .sub-body > .proc:first-child,
+.sub-sec .sub-body > .cond:first-child{margin-top:0}
+.sub-sec .sub-body .cond{max-width:none}
+@media (max-width:960px){.sub-sec .doc{gap:32px}}

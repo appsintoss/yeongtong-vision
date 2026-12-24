@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ffffff">
+<meta name="referrer" content="no-referrer">
+<title>홈페이지 정보 확인 | 영통비전재활의학과의원</title>
+<meta name="description" content="영통비전재활의학과의원 새 홈페이지에 공개할 정보를 확인해 주시는 비공개 페이지입니다.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{
+  --ink:#141824; --ink2:#2B3038; --muted:#6B7280; --muted2:#8A9099;
+  --line:#E5E7EB; --line2:#EDEFF1; --soft:#F1F3F5; --box:#F4F5F7; --bg:#F5F6F8;
+  --red:#C8102E; --red-dark:#A80D26; --red-soft:#FDF3F5;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+  font-size:16px;line-height:1.65;letter-spacing:-0.01em;word-break:keep-all;overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:calc(84px + env(safe-area-inset-bottom));
+}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+[hidden]{display:none !important}
+
+.topbar{background:#fff;border-bottom:1px solid var(--line2)}
+.topbar-in{max-width:920px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:11px}
+.brand-mark{width:36px;height:36px;border-radius:10px;background:var(--red-soft);display:grid;place-items:center;flex:0 0 auto}
+.brand-mark svg{width:24px;height:24px}
+.brand-txt strong{display:block;font-size:16.5px;font-weight:800;letter-spacing:-0.03em;line-height:1.25}
+.brand-txt span{display:block;font-size:11.5px;font-weight:600;color:var(--muted);margin-top:1px}
+
+.page{max-width:920px;margin:0 auto;padding:22px 20px 30px}
+.card{background:#fff;border:1px solid var(--line2);border-radius:18px;padding:26px 24px;margin-bottom:16px}
+@media (max-width:640px){
+  .page{padding:16px 14px 24px}
+  .card{padding:20px 16px;border-radius:16px;margin-bottom:12px}
+}
+
+.intro h1{font-size:23px;font-weight:800;letter-spacing:-0.04em;line-height:1.35}
+.intro .hello{margin-top:12px;font-size:16px;color:var(--ink2);line-height:1.75}
+.howto{margin:16px 0 0;padding:16px 18px;background:var(--box);border-radius:12px}
+.howto h2{font-size:13.5px;font-weight:700;color:var(--muted);letter-spacing:0}
+.howto ul{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.howto li{position:relative;padding-left:16px;font-size:14.5px;line-height:1.65;color:var(--ink2)}
+.howto li::before{content:"";position:absolute;left:2px;top:9px;width:5px;height:5px;border-radius:50%;background:var(--red)}
+
+.pdf-card{display:flex;align-items:center;gap:14px;background:#fff;border:1.5px solid #F3C6CD;border-radius:16px;padding:16px 18px;margin-bottom:16px;text-decoration:none;transition:border-color .2s,box-shadow .2s,transform .2s}
+.pdf-card:hover{border-color:var(--red);box-shadow:0 10px 24px rgba(200,16,46,.12);transform:translateY(-1px)}
+.pdf-ico{width:42px;height:42px;border-radius:11px;background:var(--red);color:#fff;display:grid;place-items:center;flex:0 0 auto;font-size:11px;font-weight:800;letter-spacing:.02em}
+.pdf-card b{display:block;font-size:15.5px;font-weight:800;color:var(--ink);letter-spacing:-0.02em;line-height:1.4}
+.pdf-card span{display:block;margin-top:3px;font-size:12.5px;color:var(--muted);line-height:1.55}
+.pdf-arr{margin-left:auto;color:var(--red);font-size:20px;font-weight:700;flex:0 0 auto}
+@media (max-width:640px){.pdf-card{padding:14px}.pdf-card b{font-size:14.5px}}
+
+.sec h2{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:800;letter-spacing:-0.03em;line-height:1.35;margin-bottom:6px}
+.sec h2 .num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--red);color:#fff;font-size:14px;font-weight:800;flex:0 0 auto}
+.sec .desc{margin:0 0 8px;font-size:14px;color:var(--muted);line-height:1.65}
+.sec-sub{font-size:13px;font-weight:700;color:var(--muted);margin:22px 0 6px;padding-left:2px}
+.lead{font-size:14.5px;color:var(--ink2);line-height:1.7;margin:4px 0 14px}
+.lead b{color:var(--ink)}
+.mt{margin-top:10px !important}
+
+.crow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:6px 20px;align-items:center;padding:15px 0;border-top:1px dashed var(--line)}
+.crow:first-of-type{border-top:0}
+.crow-info{min-width:0}
+.crow-label{display:block;font-size:15px;font-weight:700;color:var(--ink);letter-spacing:-0.02em;line-height:1.45}
+.crow-cur{display:block;margin-top:3px;font-size:13px;color:var(--muted);line-height:1.55}
+.crow-in{min-width:0}
+@media (max-width:720px){
+  .crow{grid-template-columns:1fr;gap:8px}
+}
+
+.opts{display:flex;gap:8px}
+.opt{flex:1;position:relative;display:block}
+.opt input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.opt span{display:flex;align-items:center;justify-content:center;height:42px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-size:14.5px;font-weight:700;color:var(--muted);cursor:pointer;transition:border-color .15s,background .15s,color .15s}
+.opt input:checked + span{border-color:var(--red);background:var(--red-soft);color:var(--red)}
+.opt input:focus-visible + span{outline:2px solid var(--red);outline-offset:2px}
+.fixin{width:100%;margin-top:8px;height:42px;padding:0 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-size:15px;color:var(--ink)}
+.fixin::placeholder,input::placeholder,textarea::placeholder{color:#A6ADB7}
+.fixin:focus,input:focus,textarea:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(200,16,46,.12)}
+
+form input[type="text"], form textarea{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-size:16px;color:var(--ink);line-height:1.55}
+form textarea{resize:vertical;min-height:76px;margin-top:8px}
+.fixin.mt{margin-top:8px}
+
+.q{border:0;margin:0;padding:16px 0 2px;border-top:1px dashed var(--line)}
+fieldset.q legend, .qlabel{display:block;padding:0;font-size:15px;font-weight:700;color:var(--ink);letter-spacing:-0.02em;line-height:1.45;margin-bottom:8px}
+fieldset.q{padding-top:16px}
+.q:first-of-type{border-top:0}
+.hint{margin:6px 0 8px;font-size:13px;color:var(--muted);line-height:1.6}
+.choices{display:grid;gap:8px}
+.choice{display:flex;align-items:flex-start;gap:10px;padding:11px 13px;border:1.5px solid var(--line);border-radius:11px;background:#fff;font-size:14.5px;font-weight:600;color:var(--ink2);line-height:1.5;cursor:pointer;transition:border-color .15s,background .15s}
+.choice input{appearance:none;-webkit-appearance:none;flex:0 0 auto;width:20px;height:20px;margin:1px 0 0;border:2px solid #C6CED9;border-radius:50%;background:#fff;display:grid;place-items:center;cursor:pointer}
+.choice input[type="checkbox"]{border-radius:6px}
+.choice input:checked{border-color:var(--red);background:var(--red)}
+.choice input[type="radio"]:checked::after{content:"";width:8px;height:8px;border-radius:50%;background:#fff}
+.choice input[type="checkbox"]:checked::after{content:"";width:9px;height:5px;border-left:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.choice input:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.choice:has(input:checked){border-color:var(--red);background:var(--red-soft);color:var(--ink)}
+.choice.inline{display:inline-flex;align-items:center}
+
+.inline-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.inline-fields.three{grid-template-columns:repeat(3,1fr)}
+.inline-fields label{display:block;min-width:0}
+.inline-fields label span{display:block;margin-bottom:4px;font-size:12.5px;font-weight:600;color:var(--muted)}
+@media (max-width:640px){
+  .inline-fields.three{grid-template-columns:1fr}
+}
+@media (max-width:480px){
+  .inline-fields{grid-template-columns:1fr}
+}
+
+.notice{background:#FFF8F3;border:1px solid #F5D9BE;border-radius:12px;padding:14px 16px;margin-bottom:6px}
+.notice b{display:block;font-size:14.5px;color:#8A4B0F;letter-spacing:-0.02em;line-height:1.5}
+.notice span{display:block;margin-top:5px;font-size:13.5px;color:#6B4A24;line-height:1.65}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;background:#F3EDE3;border-radius:4px;padding:1px 4px}
+
+.phrase-list{border-top:1px dashed var(--line)}
+
+.last-check .choice{font-size:15px}
+.end-actions{display:flex;justify-content:center;padding:6px 0 8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 34px;border-radius:12px;background:var(--red);color:#fff;font-size:16px;font-weight:800;letter-spacing:-0.02em;box-shadow:0 8px 20px rgba(200,16,46,.22);transition:background .2s,transform .2s}
+.btn:hover{background:var(--red-dark);transform:translateY(-1px)}
+.btn[disabled]{opacity:.55;cursor:default;transform:none}
+
+.savebar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(255,255,255,.97);border-top:1px solid var(--line);backdrop-filter:blur(6px);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.savebar-in{max-width:920px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.savebar .status{flex:1;min-width:0;font-size:13px;color:var(--muted);line-height:1.4}
+.savebar .status b{color:var(--ink);font-weight:700}
+.savebar .status.is-ok b{color:#12805C}
+.savebar .status.is-err b{color:var(--red)}
+.savebar .btn{height:46px;padding:0 24px;font-size:15px;border-radius:11px;flex:0 0 auto;box-shadow:none}
+@media (min-width:800px){
+  .savebar{display:none}
+  body{padding-bottom:0}
+  .end-actions{display:flex}
+}
+@media (max-width:799px){
+  .end-actions{display:none}
+}
+
+.badlink{text-align:center;padding:48px 24px}
+.badlink .big{font-size:22px;font-weight:800;letter-spacing:-0.03em}
+.badlink p{margin-top:10px;font-size:14.5px;color:var(--muted);line-height:1.7}
+.loading{text-align:center;padding:60px 20px;color:var(--muted);font-size:14.5px}
+.retry{margin-top:16px;height:44px;padding:0 20px;border:1.5px solid var(--line);border-radius:10px;font-size:14.5px;font-weight:700;background:#fff}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important;scroll-behavior:auto !important}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 27s-9-5.7-9-11.7A4.9 4.9 0 0 1 16 12a4.9 4.9 0 0 1 9 3.3C25 21.3 16 27 16 27Z"/><path d="M9 16.6h3l1.6-3 2.4 5 1.8-3.4H23"/></svg>
+    </span>
+    <span class="brand-txt">
+      <strong>영통비전재활의학과의원</strong>
+      <span>새 홈페이지 정보 확인 · 비공개 페이지</span>
+    </span>
+  </div>
+</header>
+
+<main class="page">
+  <div id="loading" class="loading">불러오는 중이에요…</div>
+
+  <section id="badLink" class="card badlink" hidden>
+    <p class="big">잘못된 링크예요</p>
+    <p>안내받으신 링크 주소를 다시 확인해 주세요.<br>주소가 맞다면 병원 담당자 또는 페이지를 보내드린 분께 문의해 주세요.</p>
+  </section>
+
+  <div id="content" hidden>
+    <section class="card intro">
+      <h1>홈페이지에 공개할 정보를 확인해 주세요</h1>
+      <p class="hello">원장님, 안녕하세요. 새 홈페이지에 공개할 정보 가운데 <b>병원에서만 확인해 주실 수 있는 항목</b>을 모았습니다. 작성하신 내용은 같은 링크로 다시 열어 언제든 고칠 수 있습니다.</p>
+      <div class="howto">
+        <h2>작성 방법</h2>
+        <ul>
+          <li>모르는 항목은 비워 두셔도 됩니다. 확인되지 않은 정보는 홈페이지에 싣지 않습니다.</li>
+          <li><b>현재 시안</b>은 지금 새 홈페이지 시안에 적힌 문구입니다. 맞으면 <b>맞음</b>을, 고칠 내용이 있으면 <b>수정</b>을 고르고 내용을 적어 주세요.</li>
+          <li>체크 항목은 해당하는 것을 모두 눌러 주세요.</li>
+          <li>작성을 마치면 아래 <b>저장</b> 버튼을 눌러 주세요. 저장한 내용은 자동으로 보관됩니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <a class="pdf-card" href="reports/ahn-rm-site-diagnosis-2026-12-24.pdf" target="_blank" rel="noopener">
+      <span class="pdf-ico" aria-hidden="true">PDF</span>
+      <span>
+        <b>현재 운영 사이트 진단 리포트 보기 (PDF)</b>
+        <span>운영 중인 홈페이지의 문제점과 새 홈페이지에 반영할 개선 항목을 정리한 보고서 (2026-12-24 기준)</span>
+      </span>
+      <span class="pdf-arr" aria-hidden="true">›</span>
+    </a>
+
+    <form id="infoForm" novalidate autocomplete="off">
+      <section class="card sec">
+        <h2><span class="num">1</span>원장님 경력·자격</h2>
+        
+      <div class="crow">
+        <div class="crow-info">
+          <span class="crow-label">첫 화면 문구</span>
+          <span class="crow-cur">현재 시안: 36년 차 재활의학과 전문의</span>
+        </div>
+        <div class="crow-in">
+          <div class="opts" role="radiogroup" aria-label="첫 화면 문구 맞음 여부">
+            <label class="opt"><input type="radio" name="s1_hero_ok" value="ok"><span>맞음</span></label>
+            <label class="opt"><input type="radio" name="s1_hero_ok" value="fix"><span>수정</span></label>
+          </div>
+          <input class="fixin" type="text" name="s1_hero_fix" placeholder="수정할 내용을 적어 주세요" aria-label="첫 화면 문구 수정 내용">
+        </div>
+      </div>
+      <fieldset class="q q-sub">
+        <legend>「36년 차」의 기준</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="s1_basis" value="specialist"><span>전문의 취득 연도</span></label>
+          <label class="choice"><input type="radio" name="s1_basis" value="license"><span>의사 면허 취득 연도</span></label>
+          <label class="choice"><input type="radio" name="s1_basis" value="other"><span>기타</span></label>
+        </div>
+        <div class="inline-fields">
+          <label><span>연도</span><input type="text" inputmode="numeric" name="s1_basis_year" placeholder="예: 1990"></label>
+          <label><span>기타 내용</span><input type="text" name="s1_basis_other" placeholder="기준을 적어 주세요"></label>
+        </div>
+      </fieldset>
+      <div class="crow">
+        <div class="crow-info">
+          <span class="crow-label">학력</span>
+          <span class="crow-cur">현재 시안: 고려대학교 의과대학 졸업</span>
+        </div>
+        <div class="crow-in">
+          <div class="opts" role="radiogroup" aria-label="학력 맞음 여부">
+            <label class="opt"><input type="radio" name="s1_edu_ok" value="ok"><span>맞음</span></label>
+            <label class="opt"><input type="radio" name="s1_edu_ok" value="fix"><span>수정</span></label>
+          </div>
+          <input class="fixin" type="text" name="s1_edu_fix" placeholder="수정할 내용을 적어 주세요" aria-label="학력 수정 내용">
+        </div>
+      </div>
+      <div class="crow">
+        <div class="crow-info">
+          <span class="crow-label">경력 1</span>
+          <span class="crow-cur">현재 시안: 청주성모병원 재활의학과 과장 역임</span>
+        </div>
+        <div class="crow-in">
+          <div class="opts" role="radiogroup" aria-label="경력 1 맞음 여부">
+            <label class="opt"><input type="radio" name="s1_career1_ok" value="ok"><span>맞음</span></label>
+            <label class="opt"><input type="radio" name="s1_career1_ok" value="fix"><span>수정</span></label>
+          </div>
+          <input class="fixin" type="text" name="s1_career1_fix" placeholder="수정할 내용을 적어 주세요" aria-label="경력 1 수정 내용">
+        </div>
+      </div>
+      <div class="crow">
+        <div class="crow-info">
+          <span class="crow-label">경력 2</span>
+          <span class="crow-cur">현재 시안: 서울혜민병원 재활의학과 과장 역임</span>
+        </div>
+        <div class="crow-in">
+          <div class="opts" role="radiogroup" aria-label="경력 2 맞음 여부">
+            <label class="opt"><input type="radio" name="s1_career2_ok" value="ok"><span>맞음</span></label>
+            <label class="opt"><input type="radio" name="s1_career2_ok" value="fix"><span>수정</span></label>
+          </div>
+          <input class="fixin" type="text" name="s1_career2_fix" placeholder="수정할 내용을 적어 주세요" aria-label="경력 2 수정 내용">
+        </div>
+      </div>
+      <div class="crow">
+        <div class="crow-info">
+          <span class="crow-label">경력 3</span>
+          <span class="crow-cur">현재 시안: 수원 이레의원 원장</span>
+        </div>
+        <div class="crow-in">
+          <div class="opts" role="radiogroup" aria-label="경력 3 맞음 여부">
+            <label class="opt"><input type="radio" name="s1_career3_ok" value="ok"><span>맞음</span></label>
+            <label class="opt"><input type="radio" name="s1_career3_ok" value="fix"><span>수정</span></label>
+          </div>
+          <input class="fixin" type="text" name="s1_career3_fix" placeholder="수정할 내용을 적어 주세요" aria-label="경력 3 수정 내용">
+        </div>
+      </div>
+      <div class="crow">
+        <div class="crow-info">
+          <span class="crow-label">경력 4</span>
+          <span class="crow-cur">현재 시안: 영통 안경모재활의학과 원장</span>
+        </div>
+        <div class="crow-in">
+          <div class="opts" role="radiogroup" aria-label="경력 4 맞음 여부">
+            <label class="opt"><input type="radio" name="s1_career4_ok" value="ok"><span>맞음</span></label>
+            <label class="opt"><input type="radio" name="s1_career4_ok" value="fix"><span>수정</span></label>
+          </div>
+          <input class="fixin" type="text" name="s1_career4_fix" placeholder="수정할 내용을 적어 주세요" aria-label="경력 4 수정 내용">
+        </div>
+      </div>
+      <div class="crow">
+        <div class="crow-info">
+          <span class="crow-label">현직</span>
+          <span class="crow-cur">현재 시안: 영통비전재활의학과의원 대표원장</span>
+        </div>
+        <div class="crow-in">
+          <div class="opts" role="radiogroup" aria-label="현직 맞음 여부">
+            <label class="opt"><input type="radio" name="s1_now_ok" value="ok"><span>맞음</span></label>
+            <label class="opt"><input type="radio" name="s1_now_ok" value="fix"><span>수정</span></label>
+          </div>
+          <input class="fixin" type="text" name="s1_now_fix" placeholder="수정할 내용을 적어 주세요" aria-label="현직 수정 내용">
+        </div>
+      </div>
+      <div class="crow">
+        <div class="crow-info">
+          <span class="crow-label">연혁</span>
+          <span class="crow-cur">현재 시안: 2003년 개원, 2024년 영통비전재활의학과로 새 출발</span>
+        </div>
+        <div class="crow-in">
+          <div class="opts" role="radiogroup" aria-label="연혁 맞음 여부">
+            <label class="opt"><input type="radio" name="s1_history_ok" value="ok"><span>맞음</span></label>
+            <label class="opt"><input type="radio" name="s1_history_ok" value="fix"><span>수정</span></label>
+          </div>
+          <input class="fixin" type="text" name="s1_history_fix" placeholder="수정할 내용을 적어 주세요" aria-label="연혁 수정 내용">
+        </div>
+      </div>
+      <div class="crow">
+        <div class="crow-info">
+          <span class="crow-label">학회</span>
+          <span class="crow-cur">현재 시안: 대한재활의학회·대한근전도학회·대한임상통증학회 정회원</span>
+        </div>
+        <div class="crow-in">
+          <div class="opts" role="radiogroup" aria-label="학회 맞음 여부">
+            <label class="opt"><input type="radio" name="s1_society_ok" value="ok"><span>맞음</span></label>
+            <label class="opt"><input type="radio" name="s1_society_ok" value="fix"><span>수정</span></label>
+          </div>
+          <input class="fixin" type="text" name="s1_society_fix" placeholder="수정할 내용을 적어 주세요" aria-label="학회 수정 내용">
+        </div>
+      </div>
+      <div class="q">
+        <label class="qlabel" for="f_s1_extra">추가할 경력·학회·저서</label>
+        <textarea id="f_s1_extra" name="s1_extra" rows="3" placeholder="추가로 소개할 내용이 있으면 적어 주세요"></textarea>
+      </div>
+      <fieldset class="q">
+        <legend>원장님 외에 소개할 의료진(전문의, 물리치료사 등)이 있나요?</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="s1_othermds" value="none"><span>없음</span></label>
+          <label class="choice"><input type="radio" name="s1_othermds" value="yes"><span>있음</span></label>
+        </div>
+        <input class="fixin mt" type="text" name="s1_othermds_who" placeholder="있으면 이름·직함을 적어 주세요" aria-label="소개할 다른 의료진">
+      </fieldset>
+      </section>
+
+      <section class="card sec">
+        <h2><span class="num">2</span>병원 기본 정보</h2>
+        <p class="desc">네이버 플레이스·카카오맵과 글자 하나까지 같아야 검색에 유리합니다.</p>
+        
+      <div class="crow">
+        <div class="crow-info">
+          <span class="crow-label">병원명</span>
+          <span class="crow-cur">현재 시안: 영통비전재활의학과의원</span>
+        </div>
+        <div class="crow-in">
+          <div class="opts" role="radiogroup" aria-label="병원명 맞음 여부">
+            <label class="opt"><input type="radio" name="s2_name_ok" value="ok"><span>맞음</span></label>
+            <label class="opt"><input type="radio" name="s2_name_ok" value="fix"><span>수정</span></label>
+          </div>
+          <input class="fixin" type="text" name="s2_name_fix" placeholder="수정할 내용을 적어 주세요" aria-label="병원명 수정 내용">
+        </div>
+      </div>
+      <div class="crow">
+        <div class="crow-info">
+          <span class="crow-label">주소</span>
+          <span class="crow-cur">현재 시안: 경기 수원시 영통구 봉영로 1612 보보스프라자 4층 407호</span>
+        </div>
+        <div class="crow-in">
+          <div class="opts" role="radiogroup" aria-label="주소 맞음 여부">
+            <label class="opt"><input type="radio" name="s2_addr_ok" value="ok"><span>맞음</span></label>
+            <label class="opt"><input type="radio" name="s2_addr_ok" value="fix"><span>수정</span></label>
+          </div>
+          <input class="fixin" type="text" name="s2_addr_fix" placeholder="수정할 내용을 적어 주세요" aria-label="주소 수정 내용">
+        </div>
+      </div>
+      <div class="crow">
+        <div class="crow-info">
+          <span class="crow-label">전화</span>
+          <span class="crow-cur">현재 시안: 031-235-7719</span>
+        </div>
+        <div class="crow-in">
+          <div class="opts" role="radiogroup" aria-label="전화 맞음 여부">
+            <label class="opt"><input type="radio" name="s2_tel_ok" value="ok"><span>맞음</span></label>
+            <label class="opt"><input type="radio" name="s2_tel_ok" value="fix"><span>수정</span></label>
+          </div>
+          <input class="fixin" type="text" name="s2_tel_fix" placeholder="수정할 내용을 적어 주세요" aria-label="전화 수정 내용">
+        </div>
+      </div>
+      <div class="crow">
+        <div class="crow-info">
+          <span class="crow-label">사업자등록번호</span>
+          <span class="crow-cur">현재 시안: 129-90-31746</span>
+        </div>
+        <div class="crow-in">
+          <div class="opts" role="radiogroup" aria-label="사업자등록번호 맞음 여부">
+            <label class="opt"><input type="radio" name="s2_bizno_ok" value="ok"><span>맞음</span></label>
+            <label class="opt"><input type="radio" name="s2_bizno_ok" value="fix"><span>수정</span></label>
+          </div>
+          <input class="fixin" type="text" name="s2_bizno_fix" placeholder="수정할 내용을 적어 주세요" aria-label="사업자등록번호 수정 내용">
+        </div>
+      </div>
+      <div class="crow">
+        <div class="crow-info">
+          <span class="crow-label">평일(월·화·목·금)</span>
+          <span class="crow-cur">현재 시안: 09:30 – 20:00</span>
+        </div>
+        <div class="crow-in">
+          <div class="opts" role="radiogroup" aria-label="평일(월·화·목·금) 맞음 여부">
+            <label class="opt"><input type="radio" name="s2_weekday_ok" value="ok"><span>맞음</span></label>
+            <label class="opt"><input type="radio" name="s2_weekday_ok" value="fix"><span>수정</span></label>
+          </div>
+          <input class="fixin" type="text" name="s2_weekday_fix" placeholder="수정할 내용을 적어 주세요" aria-label="평일(월·화·목·금) 수정 내용">
+        </div>
+      </div>
+      <div class="crow">
+        <div class="crow-info">
+          <span class="crow-label">수요일</span>
+          <span class="crow-cur">현재 시안: 14:00 – 19:00</span>
+        </div>
+        <div class="crow-in">
+          <div class="opts" role="radiogroup" aria-label="수요일 맞음 여부">
+            <label class="opt"><input type="radio" name="s2_wed_ok" value="ok"><span>맞음</span></label>
+            <label class="opt"><input type="radio" name="s2_wed_ok" value="fix"><span>수정</span></label>
+          </div>
+          <input class="fixin" type="text" name="s2_wed_fix" placeholder="수정할 내용을 적어 주세요" aria-label="수요일 수정 내용">
+        </div>
+      </div>
+      <div class="crow">
+        <div class="crow-info">
+          <span class="crow-label">토요일</span>
+          <span class="crow-cur">현재 시안: 09:00 – 14:00 (점심시간 없음)</span>
+        </div>
+        <div class="crow-in">
+          <div class="opts" role="radiogroup" aria-label="토요일 맞음 여부">
+            <label class="opt"><input type="radio" name="s2_sat_ok" value="ok"><span>맞음</span></label>
+            <label class="opt"><input type="radio" name="s2_sat_ok" value="fix"><span>수정</span></label>
+          </div>
+          <input class="fixin" type="text" name="s2_sat_fix" placeholder="수정할 내용을 적어 주세요" aria-label="토요일 수정 내용">
+        </div>
+      </div>
+      <div class="crow">
+        <div class="crow-info">
+          <span class="crow-label">점심시간</span>
+          <span class="crow-cur">현재 시안: 13:00 – 14:00</span>
+        </div>
+        <div class="crow-in">
+          <div class="opts" role="radiogroup" aria-label="점심시간 맞음 여부">
+            <label class="opt"><input type="radio" name="s2_lunch_ok" value="ok"><span>맞음</span></label>
+            <label class="opt"><input type="radio" name="s2_lunch_ok" value="fix"><span>수정</span></label>
+          </div>
+          <input class="fixin" type="text" name="s2_lunch_fix" placeholder="수정할 내용을 적어 주세요" aria-label="점심시간 수정 내용">
+        </div>
+      </div>
+      <div class="crow">
+        <div class="crow-info">
+          <span class="crow-label">일요일·공휴일</span>
+          <span class="crow-cur">현재 시안: 휴진</span>
+        </div>
+        <div class="crow-in">
+          <div class="opts" role="radiogroup" aria-label="일요일·공휴일 맞음 여부">
+            <label class="opt"><input type="radio" name="s2_sun_ok" value="ok"><span>맞음</span></label>
+            <label class="opt"><input type="radio" name="s2_sun_ok" value="fix"><span>수정</span></label>
+          </div>
+          <input class="fixin" type="text" name="s2_sun_fix" placeholder="수정할 내용을 적어 주세요" aria-label="일요일·공휴일 수정 내용">
+        </div>
+      </div>
+      <fieldset class="q">
+        <legend>접수 마감 시간</legend>
+        <p class="hint">현재 시안에는 접수 마감 시간이 적혀 있지 않습니다. 대기 상황에 따라 조기 마감될 수 있다고만 안내하고 있습니다.</p>
+        <div class="inline-fields three">
+          <label><span>평일</span><input type="text" name="s2_close_weekday" placeholder="예: 19:30"></label>
+          <label><span>수요일</span><input type="text" name="s2_close_wed" placeholder="예: 18:30"></label>
+          <label><span>토요일</span><input type="text" name="s2_close_sat" placeholder="예: 13:30"></label>
+        </div>
+      </fieldset>
+      <fieldset class="q">
+        <legend>주차</legend>
+        <p class="hint">현재 시안: 보보스프라자 건물 주차장 · 만차이거나 주차 조건이 궁금하면 방문 전 전화 확인</p>
+        <div class="inline-fields">
+          <label><span>무료 시간</span><input type="text" name="s2_park_free" placeholder="예: 1시간 무료"></label>
+          <label><span>조건</span><input type="text" name="s2_park_cond" placeholder="예: 접수 시 주차 등록"></label>
+        </div>
+      </fieldset>
+      <fieldset class="q">
+        <legend>예약 방법 (해당하는 것 모두)</legend>
+        <div class="choices"><label class="choice"><input type="checkbox" name="s2_booking" value="walkin"><span>예약 없이 방문</span></label>
+<label class="choice"><input type="checkbox" name="s2_booking" value="phone"><span>전화 예약</span></label>
+<label class="choice"><input type="checkbox" name="s2_booking" value="naver"><span>네이버 예약</span></label>
+<label class="choice"><input type="checkbox" name="s2_booking" value="other"><span>기타</span></label></div>
+      </fieldset>
+      <div class="q">
+        <label class="qlabel" for="f_s2_naver_link">네이버 예약 링크</label>
+        <input type="text" id="f_s2_naver_link" name="s2_naver_link" placeholder="네이버 예약을 쓰시면 주소를 붙여 주세요">
+      </div>
+      <div class="q">
+        <label class="qlabel" for="f_s2_booking_other">기타 예약 방법</label>
+        <input type="text" id="f_s2_booking_other" name="s2_booking_other" placeholder="그 밖의 예약 방법을 적어 주세요">
+      </div>
+      <fieldset class="q">
+        <legend>홈페이지에 공지할 휴진일 관리</legend>
+        <div class="choices"><label class="choice"><input type="radio" name="s2_holiday_mgmt" value="hospital"><span>병원에서 직접 수정</span></label>
+<label class="choice"><input type="radio" name="s2_holiday_mgmt" value="dev"><span>개발자에게 요청</span></label>
+<label class="choice"><input type="radio" name="s2_holiday_mgmt" value="none"><span>공지 기능 불필요</span></label></div><p class="hint">휴진일을 홈페이지에 공지하는 기능이 필요한지, 있다면 누가 수정할지 정해 주세요.</p>
+      </fieldset>
+      </section>
+
+      <section class="card sec">
+        <h2><span class="num">3</span>진료비용·급여 정보</h2>
+        
+      <div class="crow">
+        <div class="crow-info">
+          <span class="crow-label">비급여 가격 기준일</span>
+          <span class="crow-cur">현재 시안: 2026-08-14 (건강보험심사평가원 공개 자료)</span>
+        </div>
+        <div class="crow-in">
+          <div class="opts" role="radiogroup" aria-label="비급여 가격 기준일 맞음 여부">
+            <label class="opt"><input type="radio" name="s3_basis_ok" value="ok"><span>맞음</span></label>
+            <label class="opt"><input type="radio" name="s3_basis_ok" value="fix"><span>수정</span></label>
+          </div>
+          <input class="fixin" type="text" name="s3_basis_fix" placeholder="수정할 내용을 적어 주세요" aria-label="비급여 가격 기준일 수정 내용">
+        </div>
+      </div>
+      <div class="crow">
+        <div class="crow-info">
+          <span class="crow-label">체외충격파치료</span>
+          <span class="crow-cur">현재 시안: 50,000 ~ 100,000원 (부위·횟수에 따라)</span>
+        </div>
+        <div class="crow-in">
+          <div class="opts" role="radiogroup" aria-label="체외충격파치료 맞음 여부">
+            <label class="opt"><input type="radio" name="s3_item1_ok" value="ok"><span>맞음</span></label>
+            <label class="opt"><input type="radio" name="s3_item1_ok" value="fix"><span>수정</span></label>
+          </div>
+          <input class="fixin" type="text" name="s3_item1_fix" placeholder="수정할 내용을 적어 주세요" aria-label="체외충격파치료 수정 내용">
+        </div>
+      </div>
+      <div class="crow">
+        <div class="crow-info">
+          <span class="crow-label">초음파 유도 증식치료</span>
+          <span class="crow-cur">현재 시안: 60,000원 (1회)</span>
+        </div>
+        <div class="crow-in">
+          <div class="opts" role="radiogroup" aria-label="초음파 유도 증식치료 맞음 여부">
+            <label class="opt"><input type="radio" name="s3_item2_ok" value="ok"><span>맞음</span></label>
+            <label class="opt"><input type="radio" name="s3_item2_ok" value="fix"><span>수정</span></label>
+          </div>
+          <input class="fixin" type="text" name="s3_item2_fix" placeholder="수정할 내용을 적어 주세요" aria-label="초음파 유도 증식치료 수정 내용">
+        </div>
+      </div>
+      <div class="crow">
+        <div class="crow-info">
+          <span class="crow-label">신장분사치료</span>
+          <span class="crow-cur">현재 시안: 25,000원 (1회)</span>
+        </div>
+        <div class="crow-in">
+          <div class="opts" role="radiogroup" aria-label="신장분사치료 맞음 여부">
+            <label class="opt"><input type="radio" name="s3_item3_ok" value="ok"><span>맞음</span></label>
+            <label class="opt"><input type="radio" name="s3_item3_ok" value="fix"><span>수정</span></label>
+          </div>
+          <input class="fixin" type="text" name="s3_item3_fix" placeholder="수정할 내용을 적어 주세요" aria-label="신장분사치료 수정 내용">
+        </div>
+      </div>
+      <div class="crow">
+        <div class="crow-info">
+          <span class="crow-label">근골격 초음파(기본)</span>
+          <span class="crow-cur">현재 시안: 30,000원 (부위별)</span>
+        </div>
+        <div class="crow-in">
+          <div class="opts" role="radiogroup" aria-label="근골격 초음파(기본) 맞음 여부">
+            <label class="opt"><input type="radio" name="s3_item4_ok" value="ok"><span>맞음</span></label>
+            <label class="opt"><input type="radio" name="s3_item4_ok" value="fix"><span>수정</span></label>
+          </div>
+          <input class="fixin" type="text" name="s3_item4_fix" placeholder="수정할 내용을 적어 주세요" aria-label="근골격 초음파(기본) 수정 내용">
+        </div>
+      </div>
+      <div class="crow">
+        <div class="crow-info">
+          <span class="crow-label">근골격 초음파(정밀)</span>
+          <span class="crow-cur">현재 시안: 40,000원 (부위별)</span>
+        </div>
+        <div class="crow-in">
+          <div class="opts" role="radiogroup" aria-label="근골격 초음파(정밀) 맞음 여부">
+            <label class="opt"><input type="radio" name="s3_item5_ok" value="ok"><span>맞음</span></label>
+            <label class="opt"><input type="radio" name="s3_item5_ok" value="fix"><span>수정</span></label>
+          </div>
+          <input class="fixin" type="text" name="s3_item5_fix" placeholder="수정할 내용을 적어 주세요" aria-label="근골격 초음파(정밀) 수정 내용">
+        </div>
+      </div>
+      <div class="crow">
+        <div class="crow-info">
+          <span class="crow-label">일반 진단서</span>
+          <span class="crow-cur">현재 시안: 10,000원</span>
+        </div>
+        <div class="crow-in">
+          <div class="opts" role="radiogroup" aria-label="일반 진단서 맞음 여부">
+            <label class="opt"><input type="radio" name="s3_item6_ok" value="ok"><span>맞음</span></label>
+            <label class="opt"><input type="radio" name="s3_item6_ok" value="fix"><span>수정</span></label>
+          </div>
+          <input class="fixin" type="text" name="s3_item6_fix" placeholder="수정할 내용을 적어 주세요" aria-label="일반 진단서 수정 내용">
+        </div>
+      </div>
+      <div class="crow">
+        <div class="crow-info">
+          <span class="crow-label">상해 진단서</span>
+          <span class="crow-cur">현재 시안: 50,000원</span>
+        </div>
+        <div class="crow-in">
+          <div class="opts" role="radiogroup" aria-label="상해 진단서 맞음 여부">
+            <label class="opt"><input type="radio" name="s3_item7_ok" value="ok"><span>맞음</span></label>
+            <label class="opt"><input type="radio" name="s3_item7_ok" value="fix"><span>수정</span></label>
+          </div>
+          <input class="fixin" type="text" name="s3_item7_fix" placeholder="수정할 내용을 적어 주세요" aria-label="상해 진단서 수정 내용">
+        </div>
+      </div>
+      <div class="crow">
+        <div class="crow-info">
+          <span class="crow-label">장해 진단서</span>
+          <span class="crow-cur">현재 시안: 100,000원</span>
+        </div>
+        <div class="crow-in">
+          <div class="opts" role="radiogroup" aria-label="장해 진단서 맞음 여부">
+            <label class="opt"><input type="radio" name="s3_item8_ok" value="ok"><span>맞음</span></label>
+            <label class="opt"><input type="radio" name="s3_item8_ok" value="fix"><span>수정</span></label>
+          </div>
+          <input class="fixin" type="text" name="s3_item8_fix" placeholder="수정할 내용을 적어 주세요" aria-label="장해 진단서 수정 내용">
+        </div>
+      </div>
+      <div class="crow">
+        <div class="crow-info">
+          <span class="crow-label">통원확인서</span>
+          <span class="crow-cur">현재 시안: 3,000원</span>
+        </div>
+        <div class="crow-in">
+          <div class="opts" role="radiogroup" aria-label="통원확인서 맞음 여부">
+            <label class="opt"><input type="radio" name="s3_item9_ok" value="ok"><span>맞음</span></label>
+            <label class="opt"><input type="radio" name="s3_item9_ok" value="fix"><span>수정</span></label>
+          </div>
+          <input class="fixin" type="text" name="s3_item9_fix" placeholder="수정할 내용을 적어 주세요" aria-label="통원확인서 수정 내용">
+        </div>
+      </div>
+      <div class="q">
+        <label class="qlabel" for="f_s3_extra_items">추가할 비급여 항목</label>
+        <textarea id="f_s3_extra_items" name="s3_extra_items" rows="3" placeholder="항목명과 금액을 적어 주세요"></textarea>
+      </div>
+      <div class="crow">
+        <div class="crow-info">
+          <span class="crow-label">시행일</span>
+          <span class="crow-cur">현재 시안: 2026년 7월 1일부터 관리급여</span>
+        </div>
+        <div class="crow-in">
+          <div class="opts" role="radiogroup" aria-label="시행일 맞음 여부">
+            <label class="opt"><input type="radio" name="s3_manual1_ok" value="ok"><span>맞음</span></label>
+            <label class="opt"><input type="radio" name="s3_manual1_ok" value="fix"><span>수정</span></label>
+          </div>
+          <input class="fixin" type="text" name="s3_manual1_fix" placeholder="수정할 내용을 적어 주세요" aria-label="시행일 수정 내용">
+        </div>
+      </div>
+      <div class="crow">
+        <div class="crow-info">
+          <span class="crow-label">본인부담</span>
+          <span class="crow-cur">현재 시안: 30분 기준 약 41,600원 (수가 43,850원의 95%)</span>
+        </div>
+        <div class="crow-in">
+          <div class="opts" role="radiogroup" aria-label="본인부담 맞음 여부">
+            <label class="opt"><input type="radio" name="s3_manual2_ok" value="ok"><span>맞음</span></label>
+            <label class="opt"><input type="radio" name="s3_manual2_ok" value="fix"><span>수정</span></label>
+          </div>
+          <input class="fixin" type="text" name="s3_manual2_fix" placeholder="수정할 내용을 적어 주세요" aria-label="본인부담 수정 내용">
+        </div>
+      </div>
+      <div class="crow">
+        <div class="crow-info">
+          <span class="crow-label">인정 횟수</span>
+          <span class="crow-cur">현재 시안: 주 2회·연 15회 (수술·골절 등 연 24회)</span>
+        </div>
+        <div class="crow-in">
+          <div class="opts" role="radiogroup" aria-label="인정 횟수 맞음 여부">
+            <label class="opt"><input type="radio" name="s3_manual3_ok" value="ok"><span>맞음</span></label>
+            <label class="opt"><input type="radio" name="s3_manual3_ok" value="fix"><span>수정</span></label>
+          </div>
+          <input class="fixin" type="text" name="s3_manual3_fix" placeholder="수정할 내용을 적어 주세요" aria-label="인정 횟수 수정 내용">
+        </div>
+      </div>
+      <div class="crow">
+        <div class="crow-info">
+          <span class="crow-label">인정 조건</span>
+          <span class="crow-cur">현재 시안: 진찰 후 기본 물리치료 2주·4회 선행 후 판단</span>
+        </div>
+        <div class="crow-in">
+          <div class="opts" role="radiogroup" aria-label="인정 조건 맞음 여부">
+            <label class="opt"><input type="radio" name="s3_manual4_ok" value="ok"><span>맞음</span></label>
+            <label class="opt"><input type="radio" name="s3_manual4_ok" value="fix"><span>수정</span></label>
+          </div>
+          <input class="fixin" type="text" name="s3_manual4_fix" placeholder="수정할 내용을 적어 주세요" aria-label="인정 조건 수정 내용">
+        </div>
+      </div>
+      <div class="crow">
+        <div class="crow-info">
+          <span class="crow-label">비급여 도수치료</span>
+          <span class="crow-cur">현재 시안: 질환 치료 목적으로는 받을 수 없음</span>
+        </div>
+        <div class="crow-in">
+          <div class="opts" role="radiogroup" aria-label="비급여 도수치료 맞음 여부">
+            <label class="opt"><input type="radio" name="s3_manual5_ok" value="ok"><span>맞음</span></label>
+            <label class="opt"><input type="radio" name="s3_manual5_ok" value="fix"><span>수정</span></label>
+          </div>
+          <input class="fixin" type="text" name="s3_manual5_fix" placeholder="수정할 내용을 적어 주세요" aria-label="비급여 도수치료 수정 내용">
+        </div>
+      </div>
+      <fieldset class="q">
+        <legend>컴퓨터영상유도 주사치료, 수액 클리닉 가격 공개 여부</legend>
+        <p class="hint">현재 시안에는 두 항목 모두 「상담 후 안내」로 적혀 있습니다.</p>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="s3_other_price" value="publish"><span>대략적인 가격 범위를 공개한다</span></label>
+          <label class="choice"><input type="radio" name="s3_other_price" value="consult"><span>지금처럼 상담 후 안내</span></label>
+        </div>
+        <input class="fixin mt" type="text" name="s3_other_price_text" placeholder="공개한다면 금액 범위를 적어 주세요" aria-label="공개할 가격 범위">
+      </fieldset>
+      <fieldset class="q">
+        <legend>자동차보험(교통사고) 진료</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="s3_auto_ins" value="ok"><span>가능</span></label>
+          <label class="choice"><input type="radio" name="s3_auto_ins" value="no"><span>불가</span></label>
+        </div>
+        <input class="fixin mt" type="text" name="s3_auto_ins_prep" placeholder="가능하면 필요한 준비물을 적어 주세요" aria-label="자동차보험 진료 준비물">
+      </fieldset>
+      </section>
+
+      <section class="card sec">
+        <h2><span class="num">4</span>진료 항목과 메뉴 구성</h2>
+        
+      <p class="lead">지금 시안의 상단 메뉴 중 <b>교정클리닉</b>과 <b>공지사항</b>은 맞는 내용이 없어 다른 섹션으로 연결되어 있었습니다. 이번 정리에서는 두 메뉴를 잠시 내리고, <b>건강 칼럼</b> 메뉴를 되살렸습니다. 아래에서 최종 구성을 정해 주세요.</p>
+      <fieldset class="q">
+        <legend>교정클리닉 메뉴</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="s4_correction" value="new"><span>체형·자세 교정 안내를 새로 만든다</span></label>
+          <label class="choice"><input type="radio" name="s4_correction" value="remove"><span>메뉴에서 뺀다</span></label>
+        </div>
+        <textarea name="s4_correction_detail" rows="2" placeholder="새로 만든다면 어떤 내용을 넣을지 적어 주세요"></textarea>
+      </fieldset>
+      <fieldset class="q">
+        <legend>공지사항 메뉴</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="s4_notice" value="board"><span>휴진·공지 게시판을 만든다</span></label>
+          <label class="choice"><input type="radio" name="s4_notice" value="column"><span>「건강 칼럼」으로 이름을 바꾼다</span></label>
+          <label class="choice"><input type="radio" name="s4_notice" value="remove"><span>뺀다</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="q">
+        <legend>병원소개 메뉴</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="s4_about" value="doctor"><span>지금처럼 의료진 소개로</span></label>
+          <label class="choice"><input type="radio" name="s4_about" value="page"><span>병원 소개 페이지를 따로 만든다</span></label>
+        </div>
+      </fieldset>
+      <div class="q">
+        <label class="qlabel" for="f_s4_treat_change">시술 6가지(도수재활치료, 체외충격파, 초음파 유도 증식치료, 컴퓨터영상유도 주사치료, 신장분사치료, 수액 클리닉) 외에 추가하거나 뺄 치료</label>
+        <textarea id="f_s4_treat_change" name="s4_treat_change" rows="2" placeholder="추가하거나 뺄 치료가 있으면 적어 주세요"></textarea>
+      </div>
+      <fieldset class="q">
+        <legend>홈페이지에서 가장 알리고 싶은 진료 3가지 (순서대로)</legend>
+        <div class="inline-fields three">
+          <label><span>1.</span><input type="text" name="s4_top1" placeholder="1순위"></label>
+          <label><span>2.</span><input type="text" name="s4_top2" placeholder="2순위"></label>
+          <label><span>3.</span><input type="text" name="s4_top3" placeholder="3순위"></label>
+        </div>
+      </fieldset>
+      </section>
+
+      <section class="card sec">
+        <h2><span class="num">5</span>사진</h2>
+        
+      <fieldset class="q">
+        <legend>첫 화면·시설 보기·특화 클리닉 사진이 실제 병원 사진인가요?</legend>
+        <div class="choices"><label class="choice"><input type="radio" name="s5_real_photo" value="all"><span>모두 실제</span></label>
+<label class="choice"><input type="radio" name="s5_real_photo" value="some"><span>일부 실제</span></label>
+<label class="choice"><input type="radio" name="s5_real_photo" value="example"><span>예시 사진 → 실제 사진으로 교체 필요</span></label></div>
+      </fieldset>
+      <input class="fixin mt" type="text" name="s5_real_photo_which" placeholder="일부 실제라면 어떤 사진인지 적어 주세요" aria-label="실제 사진 여부 세부">
+      
+      <fieldset class="q">
+        <legend>원장님 사진 홈페이지 사용</legend>
+        <div class="choices"><label class="choice"><input type="radio" name="s5_doctor_photo" value="ok"><span>동의</span></label>
+<label class="choice"><input type="radio" name="s5_doctor_photo" value="replace"><span>다른 사진으로 교체</span></label></div>
+      </fieldset>
+      <fieldset class="q">
+        <legend>도수치료 장면 사진 속 인물(치료사·환자) 게재 동의</legend>
+        <div class="choices"><label class="choice"><input type="radio" name="s5_manual_consent" value="ok"><span>받음</span></label>
+<label class="choice"><input type="radio" name="s5_manual_consent" value="check"><span>확인 필요</span></label>
+<label class="choice"><input type="radio" name="s5_manual_consent" value="na"><span>해당 없음</span></label></div>
+      </fieldset>
+      <fieldset class="q">
+        <legend>자가 체크(팔 각도·보폭)에 나오는 모델 사진</legend>
+        <div class="choices"><label class="choice"><input type="radio" name="s5_selfcheck_model" value="keep"><span>그대로 사용</span></label>
+<label class="choice"><input type="radio" name="s5_selfcheck_model" value="replace"><span>다른 이미지로 교체</span></label></div>
+      </fieldset>
+      <fieldset class="q">
+        <legend>새로 촬영 가능한 사진 (해당하는 것 모두)</legend>
+        <div class="choices"><label class="choice"><input type="checkbox" name="s5_new_photo" value="exterior"><span>외관·간판</span></label>
+<label class="choice"><input type="checkbox" name="s5_new_photo" value="equipment"><span>장비</span></label>
+<label class="choice"><input type="checkbox" name="s5_new_photo" value="room"><span>치료실</span></label>
+<label class="choice"><input type="checkbox" name="s5_new_photo" value="other"><span>기타</span></label></div>
+      </fieldset>
+      <input class="fixin mt" type="text" name="s5_new_photo_other" placeholder="기타 촬영 가능한 사진" aria-label="기타 촬영 가능한 사진">
+      <p class="hint">의료광고에서는 실제와 다른 시설 사진이 문제가 될 수 있어 확인드립니다.</p>
+      </section>
+
+      <section class="card sec">
+        <h2><span class="num">6</span>개인정보처리방침</h2>
+        
+      <p class="lead">새 홈페이지에 개인정보처리방침 페이지를 초안으로 만들어 두었습니다. 기존 홈페이지의 방침을 그대로 옮길지, 새로 작성할지 정해 주세요.</p>
+      <fieldset class="q">
+        <legend>개인정보처리방침</legend>
+        <div class="choices"><label class="choice"><input type="radio" name="s6_policy" value="reuse"><span>기존 홈페이지(ahn-rm.co.kr)의 방침을 그대로 옮긴다</span></label>
+<label class="choice"><input type="radio" name="s6_policy" value="new"><span>새로 작성이 필요하다</span></label></div>
+      </fieldset>
+      <div class="inline-fields">
+        <label><span>개인정보 보호책임자 이름</span><input type="text" name="s6_officer_name" placeholder="성함"></label>
+        <label><span>연락처</span><input type="text" name="s6_officer_contact" placeholder="전화 또는 이메일"></label>
+      </div>
+      <fieldset class="q">
+        <legend>홈페이지에서 개인정보를 받을 기능</legend>
+        <div class="choices"><label class="choice"><input type="radio" name="s6_form" value="none"><span>없음 (전화·카카오톡만)</span></label>
+<label class="choice"><input type="radio" name="s6_form" value="keep"><span>상담 신청 폼 유지 (기존 사이트에 있음)</span></label></div>
+      </fieldset>
+      </section>
+
+      <section class="card sec">
+        <h2><span class="num">7</span>도메인·런칭</h2>
+        
+      <div class="notice">
+        <b>기존 홈페이지가 검색엔진에 나오지 않도록 설정되어 있습니다.</b>
+        <span>운영 중인 <code>www.ahn-rm.co.kr</code> 페이지에 검색 차단(<code>noindex, nofollow</code>)이 걸려 있어, 구글·네이버 검색에 병원 홈페이지가 노출되지 않을 수 있습니다. 의도하신 설정인지 꼭 확인해 주세요.</span>
+      </div>
+      <fieldset class="q">
+        <legend>기존 홈페이지의 검색 차단 설정은 의도하신 건가요?</legend>
+        <div class="choices"><label class="choice"><input type="radio" name="s7_noindex" value="unknown"><span>몰랐다, 풀어 주세요</span></label>
+<label class="choice"><input type="radio" name="s7_noindex" value="intended"><span>의도한 설정이다</span></label></div>
+      </fieldset>
+      <input class="fixin mt" type="text" name="s7_noindex_reason" placeholder="의도한 설정이라면 이유를 적어 주세요" aria-label="검색 차단 이유">
+      
+      <fieldset class="q">
+        <legend>새 홈페이지를 올릴 주소</legend>
+        <div class="choices"><label class="choice"><input type="radio" name="s7_domain" value="keep"><span>www.ahn-rm.co.kr (기존 주소 그대로)</span></label>
+<label class="choice"><input type="radio" name="s7_domain" value="custom"><span>다른 주소</span></label></div>
+      </fieldset>
+      <input class="fixin mt" type="text" name="s7_domain_custom" placeholder="다른 주소를 적어 주세요" aria-label="새 홈페이지 주소">
+      <div class="inline-fields">
+        <label><span>런칭 희망일</span><input type="text" name="s7_launch_date" placeholder="예: 2027년 1월 중"></label>
+        <label><span>도메인·호스팅 관리 업체와 담당자 연락처</span><input type="text" name="s7_vendor" placeholder="업체명·담당자·연락처"></label>
+      </div>
+      <div class="q">
+        <label class="qlabel" for="f_s7_keep_pages">기존 사이트에서 꼭 유지할 페이지·주소</label>
+        <textarea id="f_s7_keep_pages" name="s7_keep_pages" rows="2" placeholder="예: 진료시간 페이지 주소를 그대로 유지"></textarea>
+      </div>
+      <fieldset class="q">
+        <legend>네이버 서치어드바이저·구글 서치콘솔 계정</legend>
+        <div class="choices"><label class="choice"><input type="radio" name="s7_search_console" value="yes"><span>있다</span></label>
+<label class="choice"><input type="radio" name="s7_search_console" value="no"><span>없다, 새로 만들어 주세요</span></label></div>
+      </fieldset>
+      <input class="fixin mt" type="text" name="s7_search_console_admin" placeholder="있다면 관리자를 적어 주세요" aria-label="검색 도구 관리자">
+      </section>
+
+      <section class="card sec">
+        <h2><span class="num">8</span>연결 채널 확인</h2>
+        
+      <div class="crow">
+        <div class="crow-info">
+          <span class="crow-label">네이버 블로그</span>
+          <span class="crow-cur">현재 시안: blog.naver.com/ahn-rm</span>
+        </div>
+        <div class="crow-in">
+          <div class="opts" role="radiogroup" aria-label="네이버 블로그 맞음 여부">
+            <label class="opt"><input type="radio" name="s8_blog_ok" value="ok"><span>맞음</span></label>
+            <label class="opt"><input type="radio" name="s8_blog_ok" value="fix"><span>수정</span></label>
+          </div>
+          <input class="fixin" type="text" name="s8_blog_fix" placeholder="수정할 내용을 적어 주세요" aria-label="네이버 블로그 수정 내용">
+        </div>
+      </div>
+      <div class="crow">
+        <div class="crow-info">
+          <span class="crow-label">네이버 플레이스</span>
+          <span class="crow-cur">현재 시안: map.naver.com/p/entry/place/13229209</span>
+        </div>
+        <div class="crow-in">
+          <div class="opts" role="radiogroup" aria-label="네이버 플레이스 맞음 여부">
+            <label class="opt"><input type="radio" name="s8_place_ok" value="ok"><span>맞음</span></label>
+            <label class="opt"><input type="radio" name="s8_place_ok" value="fix"><span>수정</span></label>
+          </div>
+          <input class="fixin" type="text" name="s8_place_fix" placeholder="수정할 내용을 적어 주세요" aria-label="네이버 플레이스 수정 내용">
+        </div>
+      </div>
+      <div class="crow">
+        <div class="crow-info">
+          <span class="crow-label">카카오톡 채널</span>
+          <span class="crow-cur">현재 시안: pf.kakao.com/_XLsbd</span>
+        </div>
+        <div class="crow-in">
+          <div class="opts" role="radiogroup" aria-label="카카오톡 채널 맞음 여부">
+            <label class="opt"><input type="radio" name="s8_kakao_ok" value="ok"><span>맞음</span></label>
+            <label class="opt"><input type="radio" name="s8_kakao_ok" value="fix"><span>수정</span></label>
+          </div>
+          <input class="fixin" type="text" name="s8_kakao_fix" placeholder="수정할 내용을 적어 주세요" aria-label="카카오톡 채널 수정 내용">
+        </div>
+      </div>
+      <div class="q">
+        <label class="qlabel" for="f_s8_extra_channel">인스타그램·유튜브 등 추가 채널</label>
+        <input type="text" id="f_s8_extra_channel" name="s8_extra_channel" placeholder="있으면 주소를 적어 주세요 (현재 시안에는 없음)">
+      </div>
+      <fieldset class="q">
+        <legend>네이버 블로그 칼럼을 홈페이지에도 요약해서 올려도 될까요?</legend>
+        <div class="choices"><label class="choice"><input type="radio" name="s8_blog_summary" value="allow"><span>가능</span></label>
+<label class="choice"><input type="radio" name="s8_blog_summary" value="linkonly"><span>블로그 링크만</span></label></div>
+      </fieldset>
+      </section>
+
+      <section class="card sec">
+        <h2><span class="num">9</span>의료광고 표현</h2>
+        
+      <fieldset class="q">
+        <legend>홈페이지 문구를 의료광고 심의나 법무 검토를 받으실 예정인가요?</legend>
+        <div class="choices"><label class="choice"><input type="radio" name="s9_review" value="yes"><span>예</span></label>
+<label class="choice"><input type="radio" name="s9_review" value="no"><span>아니오</span></label>
+<label class="choice"><input type="radio" name="s9_review" value="unknown"><span>잘 모르겠다</span></label></div>
+      </fieldset>
+      <input class="fixin mt" type="text" name="s9_review_who" placeholder="예라면 담당자를 적어 주세요" aria-label="심의 담당자">
+      <p class="lead mt">아래 표현을 그대로 써도 될지 확인 부탁드립니다. 그대로 써도 되면 <b>맞음</b>을 눌러 주세요.</p>
+      <div class="phrase-list">
+        <div class="crow">
+          <div class="crow-info"><span class="crow-label">「36년 차 재활의학과 전문의」</span></div>
+          <div class="crow-in">
+            <label class="choice inline"><input type="checkbox" name="s9_phrase1_ok" value="ok"><span>맞음 (그대로 사용)</span></label>
+            <input class="fixin mt" type="text" name="s9_phrase1_fix" placeholder="수정할 표현을 적어 주세요" aria-label="「36년 차 재활의학과 전문의」 수정할 표현">
+          </div>
+        </div>
+        <div class="crow">
+          <div class="crow-info"><span class="crow-label">「수술을 미루기보다, 남은 기능을 회복하는 데 집중합니다」</span></div>
+          <div class="crow-in">
+            <label class="choice inline"><input type="checkbox" name="s9_phrase2_ok" value="ok"><span>맞음 (그대로 사용)</span></label>
+            <input class="fixin mt" type="text" name="s9_phrase2_fix" placeholder="수정할 표현을 적어 주세요" aria-label="「수술을 미루기보다, 남은 기능을 회복하는 데 집중합니다」 수정할 표현">
+          </div>
+        </div>
+        <div class="crow">
+          <div class="crow-info"><span class="crow-label">「통증 완화에서 끝내지 않고 재발을 줄이는 운동치료」</span></div>
+          <div class="crow-in">
+            <label class="choice inline"><input type="checkbox" name="s9_phrase3_ok" value="ok"><span>맞음 (그대로 사용)</span></label>
+            <input class="fixin mt" type="text" name="s9_phrase3_fix" placeholder="수정할 표현을 적어 주세요" aria-label="「통증 완화에서 끝내지 않고 재발을 줄이는 운동치료」 수정할 표현">
+          </div>
+        </div>
+      </div>
+      <div class="q">
+        <label class="qlabel" for="f_s9_phrase_fix_extra">그 밖에 수정할 표현</label>
+        <textarea id="f_s9_phrase_fix_extra" name="s9_phrase_fix_extra" rows="2" placeholder="수정할 표현이 있으면 적어 주세요"></textarea>
+      </div>
+      </section>
+
+      <section class="card sec last-check">
+        <h2><span class="num">✓</span>마지막 확인</h2>
+        <div class="q" style="border-top:0">
+          <label class="choice"><input type="checkbox" name="consent" value="yes"><span>위 내용을 홈페이지에 공개해도 됩니다.</span></label>
+        </div>
+        <div class="q">
+          <label class="qlabel" for="f_note">그 밖에 전하실 말씀</label>
+          <textarea id="f_note" name="note" rows="3" placeholder="자유롭게 적어 주세요"></textarea>
+        </div>
+        <div class="q">
+          <label class="qlabel" for="f_author">작성자 성함 (선택)</label>
+          <input type="text" id="f_author" name="author" placeholder="예: 안경모" autocomplete="off">
+        </div>
+      </section>
+
+      <div class="end-actions">
+        <button class="btn" type="submit" id="saveMain">저장하기</button>
+      </div>
+    </form>
+  </div>
+</main>
+
+<div class="savebar" id="savebar" hidden>
+  <div class="savebar-in">
+    <span class="status" id="saveStatus" role="status" aria-live="polite">아직 저장 전이에요</span>
+    <button class="btn" type="button" id="saveBottom">저장</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  var API = "https://fpczzpitlpjeqaldpdcq.supabase.co/functions/v1/yeongtong-profile";
+  var K = "";
+  try { K = new URLSearchParams(location.search).get("k") || ""; } catch (e) { K = ""; }
+
+  var loading = document.getElementById("loading");
+  var badLink = document.getElementById("badLink");
+  var content = document.getElementById("content");
+  var form = document.getElementById("infoForm");
+  var savebar = document.getElementById("savebar");
+  var statusEl = document.getElementById("saveStatus");
+  var saveMain = document.getElementById("saveMain");
+  var saveBottom = document.getElementById("saveBottom");
+  var dirty = false;
+  var loadedAt = null;
+  var saving = false;
+
+  function fmtKST(iso) {
+    try {
+      var d = new Date(iso);
+      return new Intl.DateTimeFormat("ko-KR", {
+        timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit",
+        hour: "2-digit", minute: "2-digit", hour12: false
+      }).format(d) + " (한국시간)";
+    } catch (e) { return iso; }
+  }
+
+  function setStatus(html, cls) {
+    statusEl.innerHTML = html;
+    statusEl.className = "status" + (cls ? " " + cls : "");
+  }
+
+  function showBadLink() {
+    loading.hidden = true;
+    content.hidden = true;
+    savebar.hidden = true;
+    badLink.hidden = false;
+  }
+
+  function showContent() {
+    loading.hidden = true;
+    badLink.hidden = true;
+    content.hidden = false;
+    savebar.hidden = false;
+  }
+
+  function refreshStatusOK() {
+    var extra = dirty ? " · 저장하지 않은 변경사항이 있어요" : "";
+    var saved = loadedAt ? "마지막 저장: " + fmtKST(loadedAt) : "아직 저장 전이에요";
+    setStatus("<b>" + (loadedAt ? "저장됨" : "작성 전") + "</b> · " + saved + extra, dirty ? "" : "is-ok");
+  }
+
+  function fill(data) {
+    if (!data || typeof data !== "object") return;
+    Array.prototype.forEach.call(form.elements, function (el) {
+      if (!el.name) return;
+      var v = data[el.name];
+      if (v === undefined || v === null) return;
+      if (el.type === "radio") {
+        el.checked = (String(el.value) === String(v));
+      } else if (el.type === "checkbox") {
+        el.checked = Array.isArray(v) ? v.indexOf(el.value) > -1 : (String(v) === String(el.value) || v === true);
+      } else {
+        el.value = Array.isArray(v) ? v.join(", ") : String(v);
+      }
+    });
+    // 이름이 없는(배열에만 있는) 라디오 값이 하나면 위 루프에서 처리되지 않는다 — 라디오는 name 단위 루프로 보완
+    Object.keys(data).forEach(function (name) {
+      var v = data[name];
+      if (Array.isArray(v) || typeof v === "string") {
+        var els = form.querySelectorAll('[name="' + (window.CSS && CSS.escape ? CSS.escape(name) : name) + '"]');
+        if (els.length && els[0].type === "radio") {
+          Array.prototype.forEach.call(els, function (el) { el.checked = (String(el.value) === String(v)); });
+        }
+      }
+    });
+  }
+
+  function collect() {
+    var fd = new FormData(form);
+    var out = {};
+    fd.forEach(function (v, k) {
+      if (typeof v === "string") v = v.trim();
+      if (v === "") return;
+      if (Object.prototype.hasOwnProperty.call(out, k)) {
+        if (!Array.isArray(out[k])) out[k] = [out[k]];
+        if (Array.isArray(out[k])) out[k].push(v);
+      } else {
+        out[k] = v;
+      }
+    });
+    return out;
+  }
+
+  function api(payload) {
+    return fetch(API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+      cache: "no-store",
+      credentials: "omit"
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (data) {
+        return { status: res.status, data: data };
+      });
+    });
+  }
+
+  function load() {
+    if (!K) { showBadLink(); return; }
+    api({ action: "get", k: K }).then(function (r) {
+      if (r.status === 403 || r.status === 401) { showBadLink(); return; }
+      if (!r.data || !r.data.ok) throw new Error("load");
+      loadedAt = r.data.updated_at || null;
+      fill(r.data.data);
+      showContent();
+      dirty = false;
+      refreshStatusOK();
+    }).catch(function () {
+      loading.innerHTML = '내용을 불러오지 못했어요. <button class="retry" type="button" id="retryBtn">다시 불러오기</button>';
+      var btn = document.getElementById("retryBtn");
+      if (btn) btn.addEventListener("click", function () { loading.textContent = "불러오는 중이에요…"; load(); });
+    });
+  }
+
+  function save() {
+    if (saving) return;
+    if (!K) { showBadLink(); return; }
+    saving = true;
+    saveMain.disabled = true; saveBottom.disabled = true;
+    saveBottom.textContent = "저장 중…";
+    setStatus("<b>저장 중…</b>", "");
+    api({ action: "save", k: K, data: collect() }).then(function (r) {
+      if (r.status === 403 || r.status === 401) { showBadLink(); return; }
+      if (!r.data || !r.data.ok) throw new Error("save");
+      loadedAt = r.data.saved_at || new Date().toISOString();
+      dirty = false;
+      setStatus("<b>저장됐어요</b> · " + fmtKST(loadedAt), "is-ok");
+    }).catch(function () {
+      setStatus("<b>저장하지 못했어요</b> · 잠시 후 다시 눌러 주세요", "is-err");
+    }).then(function () {
+      saving = false;
+      saveMain.disabled = false; saveBottom.disabled = false;
+      saveBottom.textContent = "저장";
+    });
+  }
+
+  form.addEventListener("input", function () {
+    if (!dirty) { dirty = true; refreshStatusOK(); }
+  });
+  form.addEventListener("change", function () {
+    if (!dirty) { dirty = true; refreshStatusOK(); }
+  });
+  form.addEventListener("submit", function (e) { e.preventDefault(); save(); });
+  saveBottom.addEventListener("click", save);
+  window.addEventListener("beforeunload", function (e) {
+    if (dirty) { e.preventDefault(); e.returnValue = ""; }
+  });
+
+  load();
+})();
+</script>
+</body>
+</html>
