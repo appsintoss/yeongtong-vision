@@ -27,7 +27,7 @@
 <link rel="canonical" href="https://www.ahn-rm.co.kr/">
 <link rel="preload" as="image" href="img/hero.jpg">
 <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="assets/site.css?v=9">
+<link rel="stylesheet" href="assets/site.css?v=10">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -687,74 +687,173 @@
     <div class="ck-wrap">
       <div class="ck-head">
         <h2>내 몸, 어디까지 움직이나요?</h2>
-        <p>슬라이더를 움직여 오늘의 몸 상태를 가볍게 확인해 보세요.</p>
+        <p>어깨·목·무릎을 골라 슬라이더로 가볍게 확인해 보세요.</p>
       </div>
 
       <div class="ck-grid">
-        <!-- 어깨 -->
-        <article class="ck-card">
-          <h3>팔, 어디까지 올라가나요?</h3>
-          <p class="ck-sub">팔을 옆에 붙인 채(0°) 천천히 들어 올려 보세요. 멈추는 각도를 맞춰 보세요.</p>
-          <div class="ck-out"><b id="shVal">131</b><span>도</span></div>
-          <div class="ck-stage">
-            <div class="ck-shwrap">
-              <canvas id="shCanvas" width="720" height="1280" role="img" aria-label="팔을 올린 각도에 따른 어깨 모습"></canvas>
-              <svg class="ck-svg" id="shSvg" viewBox="0 0 720 1280" role="img" aria-label="어깨 관절 가동 범위 체크">
-                <path id="shArc" d="" fill="none" stroke="#E3E8F0" stroke-width="13" stroke-linecap="round"/>
-                <path id="shArcOn" d="" fill="none" stroke="#2563EB" stroke-width="13" stroke-linecap="round"/>
-                <g id="shTicks" fill="none" stroke="#8A96A8" stroke-width="3"></g>
-                <circle id="shBall" cx="0" cy="0" r="19" fill="#9BE339" stroke="#fff" stroke-width="5"/>
-                <text x="221" y="730" text-anchor="middle" font-size="32" fill="#7E8896" paint-order="stroke" stroke="#fff" stroke-width="5">0°</text>
-                <text x="50" y="494" text-anchor="start" font-size="32" fill="#7E8896" paint-order="stroke" stroke="#fff" stroke-width="5">90°</text>
-                <text x="221" y="252" text-anchor="middle" font-size="32" fill="#7E8896" paint-order="stroke" stroke="#fff" stroke-width="5">180°</text>
-              </svg>
+        <!-- 관절 가동 범위 (어깨 · 목 · 무릎 3탭) -->
+        <article class="ck-card ck-full jc-card" id="jcCard">
+          <div class="jc-tabs" role="tablist" aria-label="부위 선택">
+            <button type="button" class="jc-tab is-on" role="tab" id="jcTab-shoulder" aria-controls="jcPanel" aria-selected="true" tabindex="0" data-p="shoulder">어깨</button>
+            <button type="button" class="jc-tab" role="tab" id="jcTab-neck" aria-controls="jcPanel" aria-selected="false" tabindex="-1" data-p="neck">목</button>
+            <button type="button" class="jc-tab" role="tab" id="jcTab-knee" aria-controls="jcPanel" aria-selected="false" tabindex="-1" data-p="knee">무릎</button>
+          </div>
+          <div class="jc-leads">
+            <div class="jc-lead is-on" data-p="shoulder">
+              <h3>팔, 어디까지 올라가나요?</h3>
+              <p class="ck-sub">팔을 몸 옆에 두고 올려 각도를 맞춰 보세요.</p>
+            </div>
+            <div class="jc-lead" data-p="neck">
+              <h3>고개, 얼마나 숙여지나요?</h3>
+              <p class="ck-sub">천천히 숙여 멈추는 각도를 맞춰 보세요.</p>
+            </div>
+            <div class="jc-lead" data-p="knee">
+              <h3>무릎, 얼마나 굽혀지나요?</h3>
+              <p class="ck-sub">천천히 굽혀 멈추는 각도를 맞춰 보세요.</p>
             </div>
           </div>
-          <p class="ck-msg" id="shMsg"></p>
-          <div class="ck-acts">
-            <a class="ck-act" href="#cond-shoulder">어깨 통증·오십견 안내 보기 →</a>
-            <a class="ck-act ck-act-tel" href="tel:0312357719">전화 상담 031-235-7719</a>
-          </div>
-          <span class="ck-hint" id="shHint" aria-hidden="true">← 슬라이더를 움직여 보세요 →</span>
-          <input class="ck-slider" id="shRange" type="range" min="0" max="180" value="131" step="1" aria-label="팔을 올린 각도(도)">
-        </article>
-
-        <!-- 무릎/보폭 -->
-        <article class="ck-card">
-          <h3>무릎이 아프면 보폭부터 줄어듭니다</h3>
-          <p class="ck-sub">평소 걸을 때 한 걸음의 길이(보폭)를 맞춰 보세요.</p>
-          <div class="ck-out"><b id="stVal">70</b><span>cm</span></div>
-          <div class="ck-stage">
-            <div class="ck-shwrap">
-              <video class="st-vid" id="stVidShort" data-kind="short" src="img/selfcheck/stride-short.mp4" muted playsinline loop preload="auto" width="720" height="1280"></video>
-              <video class="st-vid" id="stVidMid" data-kind="mid" src="img/selfcheck/stride-mid.mp4" muted playsinline loop preload="auto" width="720" height="1280"></video>
-              <video class="st-vid is-on" id="stVidWalk" data-kind="walk" src="img/selfcheck/stride-walk.mp4" muted playsinline loop preload="auto" width="720" height="1280"></video>
-              <span class="ck-badge is-walk" id="stBadge">보통 보폭</span>
-              <svg class="ck-svg" id="stSvg" viewBox="0 0 720 1280" role="img" aria-label="보폭 체크">
-                <g id="stBand" fill="none" stroke="#8794A8" stroke-width="3" stroke-dasharray="9 9">
-                  <line id="stBandL75" x1="0" y1="1120" x2="0" y2="1216"/>
-                  <line id="stBandL60" x1="0" y1="1120" x2="0" y2="1216"/>
-                  <line id="stBandR60" x1="0" y1="1120" x2="0" y2="1216"/>
-                  <line id="stBandR75" x1="0" y1="1120" x2="0" y2="1216"/>
-                </g>
-                <text id="stBandTxt" x="0" y="1104" text-anchor="middle" font-size="26" fill="#7E8BA0">보통 보폭 60~75cm</text>
-                <g stroke="#2563EB" stroke-width="4">
-                  <line id="stRuleX1" x1="0" y1="1198" x2="0" y2="1230"/>
-                  <line id="stRuleX2" x1="0" y1="1198" x2="0" y2="1230"/>
-                  <line id="stRuleL" x1="0" y1="1214" x2="0" y2="1214"/>
-                </g>
-                <text id="stRuleTxt" x="0" y="1258" text-anchor="middle" font-size="34" fill="#2563EB">70cm</text>
+          <div class="jc-body" id="jcPanel" role="tabpanel" aria-labelledby="jcTab-shoulder">
+            <div class="jc-stage">
+              <svg class="ck-svg jc-svg" id="jcSvg" viewBox="0 0 360 300" role="img" aria-label="어깨 관절 가동 범위 참고 모형">
+      <g class="jc-panel is-on" data-p="shoulder" id="jcP-shoulder">
+        <text class="jc-cap" x="14" y="22">어깨 굴곡 · 측면</text>
+        <!-- 상체(측면, 왼쪽을 향함) -->
+        <path class="jc-fig" d="M148 300V160Q148 128 182 128Q222 128 224 164V300Z"/>
+        <rect class="jc-fig" x="189" y="98" width="18" height="34"/>
+        <circle class="jc-fig" cx="205" cy="80" r="24"/>
+        <path class="jc-hair" d="M181.9 73.4A24 24 0 1 1 213.2 102.6Q208.0 84.0 203.0 76.0Q195.0 72.0 181.9 73.4Z"/>
+        <circle class="jc-ear" cx="207" cy="86" r="4.5"/>
+        <path class="jc-nose" d="M182 76q-6 5-1 10q3 2 6 1"/>
+        <!-- 각도 눈금 -->
+        <path class="jc-track" d="M176.0 268.0A118 118 0 0 1 176.0 32.0"/>
+        <path class="jc-zone" d="M109.0 34.0A134 134 0 0 1 176.0 16.0"/>
+        <g>
+        <line class="jc-tk jc-tk-m" x1="176.0" y1="257.0" x2="176.0" y2="281.0"/>
+        <line class="jc-tk" x1="147.0" y1="258.2" x2="143.9" y2="269.8"/>
+        <line class="jc-tk" x1="120.0" y1="247.0" x2="114.0" y2="257.4"/>
+        <line class="jc-tk" x1="96.8" y1="229.2" x2="88.3" y2="237.7"/>
+        <line class="jc-tk" x1="79.0" y1="206.0" x2="68.6" y2="212.0"/>
+        <line class="jc-tk" x1="67.8" y1="179.0" x2="56.2" y2="182.1"/>
+        <line class="jc-tk jc-tk-m" x1="69.0" y1="150.0" x2="45.0" y2="150.0"/>
+        <line class="jc-tk" x1="67.8" y1="121.0" x2="56.2" y2="117.9"/>
+        <line class="jc-tk" x1="79.0" y1="94.0" x2="68.6" y2="88.0"/>
+        <line class="jc-tk" x1="96.8" y1="70.8" x2="88.3" y2="62.3"/>
+        <line class="jc-tk" x1="120.0" y1="53.0" x2="114.0" y2="42.6"/>
+        <line class="jc-tk" x1="147.0" y1="41.8" x2="143.9" y2="30.2"/>
+        <line class="jc-tk jc-tk-m" x1="176.0" y1="43.0" x2="176.0" y2="19.0"/>
+        </g>
+        <path class="jc-arc" id="jcArcSh" d="M176.0 268.0A118 118 0 0 1 86.9 72.6"/>
+        <text class="jc-lb" x="200" y="276" text-anchor="start">0°</text>
+        <text class="jc-lb" x="42" y="155" text-anchor="end">90°</text>
+        <text class="jc-lb" x="212" y="30" text-anchor="start">180°</text>
+        <line class="jc-zone" x1="16" y1="286" x2="34" y2="286"/>
+        <text class="jc-ref" x="40" y="290" text-anchor="start">정상 참고 150°~</text>
+        <!-- 팔(어깨 관절 기준 회전) -->
+        <g id="jcArmSh" transform="rotate(131 176 150)">
+          <line class="jc-limb" x1="176" y1="150" x2="176" y2="208" stroke-width="20"/>
+          <line class="jc-limb" x1="176" y1="208" x2="176" y2="264" stroke-width="17"/>
+          <circle class="jc-limb-f" cx="176" cy="274" r="9"/>
+          <circle class="jc-elbow" cx="176" cy="208" r="3"/>
+          <circle class="jc-hit" cx="176" cy="274" r="26"/>
+          <circle class="jc-knob" cx="176" cy="274" r="10"/>
+        </g>
+        <circle class="jc-pivot" cx="176" cy="150" r="7"/>
+      </g>
+      <g class="jc-panel" data-p="neck" id="jcP-neck">
+        <text class="jc-cap" x="14" y="22">고개 숙임(목 굴곡) · 측면</text>
+        <!-- 상체(측면) -->
+        <path class="jc-fig" d="M170 300V236Q170 214 194 214H230Q238 218 238 240V300Z"/>
+        <!-- 각도 눈금 -->
+        <path class="jc-track" d="M214.0 104.0A108 108 0 0 0 120.5 158.0"/>
+        <path class="jc-zone" d="M126.3 124.3A124 124 0 0 0 106.6 150.0"/>
+        <g>
+        <line class="jc-tk jc-tk-m" x1="214.0" y1="115.0" x2="214.0" y2="91.0"/>
+        <line class="jc-tk" x1="196.3" y1="111.5" x2="194.2" y2="99.7"/>
+        <line class="jc-tk" x1="179.1" y1="116.2" x2="175.0" y2="104.9"/>
+        <line class="jc-tk jc-tk-m" x1="165.5" y1="128.0" x2="153.5" y2="107.2"/>
+        <line class="jc-tk" x1="148.4" y1="133.9" x2="140.7" y2="124.7"/>
+        <line class="jc-tk" x1="135.9" y1="146.4" x2="126.7" y2="138.7"/>
+        <line class="jc-tk jc-tk-m" x1="130.0" y1="163.5" x2="109.2" y2="151.5"/>
+        </g>
+        <path class="jc-arc" id="jcArcNk" d="M214.0 104.0A108 108 0 0 0 147.5 126.9"/>
+        <text class="jc-lb" x="228" y="108" text-anchor="start">0°</text>
+        <text class="jc-lb" x="108" y="172" text-anchor="end">60°</text>
+        <line class="jc-zone" x1="16" y1="286" x2="34" y2="286"/>
+        <text class="jc-ref" x="40" y="290" text-anchor="start">정상 참고 45~50°</text>
+        <!-- 머리+목(목 밑동 기준 회전) -->
+        <g id="jcHead" transform="rotate(-38 214 212)">
+          <line class="jc-neck-o" x1="214" y1="214" x2="214" y2="170"/>
+          <line class="jc-neck-i" x1="214" y1="214" x2="214" y2="170"/>
+          <circle class="jc-fig" cx="214" cy="150" r="26"/>
+          <path class="jc-hair" d="M189.6 141.1A26 26 0 1 1 227.0 172.5Q222.0 154.0 212.0 142.0Q201.0 138.0 189.6 141.1Z"/>
+          <circle class="jc-ear" cx="216" cy="156" r="5"/>
+          <path class="jc-nose" d="M189 146q-7 6-1 11q3 2 6 1"/>
+          <circle class="jc-hit" cx="214" cy="132" r="26"/>
+          <circle class="jc-knob" cx="214" cy="132" r="10"/>
+        </g>
+        <circle class="jc-pivot" cx="214" cy="212" r="6"/>
+      </g>
+      <g class="jc-panel" data-p="knee" id="jcP-knee">
+        <text class="jc-cap" x="14" y="22">무릎 굴곡 · 측면</text>
+        <!-- 바닥 -->
+        <line class="jc-floor" x1="26" y1="256" x2="336" y2="256"/>
+        <!-- 골반·허벅지(고정) -->
+        <path class="jc-fig" d="M178 30Q178 12 196 12H226Q242 12 242 30V64H178Z"/>
+        <line class="jc-thigh-o" x1="204" y1="56" x2="196" y2="150"/>
+        <line class="jc-thigh-i" x1="204" y1="56" x2="196" y2="150"/>
+        <!-- 각도 눈금 -->
+        <path class="jc-track" d="M196.0 262.0A112 112 0 0 1 116.8 70.8"/>
+        <path class="jc-zone" d="M91.1 76.6A128 128 0 0 1 105.5 59.5"/>
+        <g>
+        <line class="jc-tk jc-tk-m" x1="196.0" y1="251.0" x2="196.0" y2="275.0"/>
+        <line class="jc-tk" x1="168.6" y1="252.4" x2="165.5" y2="264.0"/>
+        <line class="jc-tk" x1="143.0" y1="241.8" x2="137.0" y2="252.2"/>
+        <line class="jc-tk jc-tk-m" x1="124.6" y1="221.4" x2="107.6" y2="238.4"/>
+        <line class="jc-tk" x1="104.2" y1="203.0" x2="93.8" y2="209.0"/>
+        <line class="jc-tk" x1="93.6" y1="177.4" x2="82.0" y2="180.5"/>
+        <line class="jc-tk jc-tk-m" x1="95.0" y1="150.0" x2="71.0" y2="150.0"/>
+        <line class="jc-tk" x1="93.6" y1="122.6" x2="82.0" y2="119.5"/>
+        <line class="jc-tk" x1="104.2" y1="97.0" x2="93.8" y2="91.0"/>
+        <line class="jc-tk jc-tk-m" x1="124.6" y1="78.6" x2="107.6" y2="61.6"/>
+        </g>
+        <path class="jc-arc" id="jcArcKn" d="M196.0 262.0A112 112 0 0 1 90.8 111.7"/>
+        <text class="jc-lb" x="212" y="276" text-anchor="start">0°</text>
+        <text class="jc-lb" x="70" y="155" text-anchor="end">90°</text>
+        <text class="jc-lb" x="128" y="62" text-anchor="start">135°</text>
+        <line class="jc-zone" x1="16" y1="286" x2="34" y2="286"/>
+        <text class="jc-ref" x="40" y="290" text-anchor="start">정상 참고 125°~</text>
+        <!-- 종아리·발(무릎 관절 기준 회전) -->
+        <g id="jcShank" transform="rotate(110 196 150)">
+          <line class="jc-limb" x1="196" y1="150" x2="196" y2="230" stroke-width="22"/>
+          <path class="jc-fig" d="M183 233Q185 223 201 223L238 227Q252 229 252 243Q252 253 241 253H191Q177 248 183 233Z"/>
+          <circle class="jc-hit" cx="196" cy="236" r="28"/>
+          <circle class="jc-knob" cx="196" cy="236" r="10"/>
+        </g>
+        <circle class="jc-pivot" cx="196" cy="150" r="7"/>
+      </g>
               </svg>
             </div>
+            <div class="jc-ctrl">
+              <div class="ck-out jc-out"><b id="jcVal">131</b><span>도</span><em class="jc-badge lv3" id="jcBadge">경미한 제한</em></div>
+              <input class="ck-slider jc-slider" id="jcRange" type="range" min="0" max="180" value="131" step="1" aria-label="팔을 들어 올린 각도(도)">
+              <p class="ck-msg jc-msg" id="jcMsg"><strong>131도</strong> — 귀 쪽까지 오르지만, 올릴 때 통증이나 뻐근함이 있으면 확인해 보세요.</p>
+              <div class="jc-ctas">
+                <div class="ck-acts jc-cta is-on" data-p="shoulder">
+                  <a class="ck-act" href="#cond-shoulder">어깨 통증·오십견 안내 보기 →</a>
+                  <a class="ck-act ck-act-tel" href="tel:0312357719">전화 상담 031-235-7719</a>
+                </div>
+                <div class="ck-acts jc-cta" data-p="neck">
+                  <a class="ck-act" href="guide/turtle-neck.html">일자목·목디스크 칼럼 보기 →</a>
+                  <a class="ck-act ck-act-tel" href="tel:0312357719">전화 상담 031-235-7719</a>
+                </div>
+                <div class="ck-acts jc-cta" data-p="knee">
+                  <a class="ck-act" href="#cond-knee">무릎 관절염 안내 보기 →</a>
+                  <a class="ck-act ck-act-tel" href="tel:0312357719">전화 상담 031-235-7719</a>
+                </div>
+              </div>
+            </div>
           </div>
-          <p class="ck-msg" id="stMsg"></p>
-          <div class="ck-acts">
-            <a class="ck-act" href="#cond-knee">무릎 관절염 안내 보기 →</a>
-            <a class="ck-act ck-act-tel" href="tel:0312357719">전화 상담 031-235-7719</a>
-          </div>
-          <input class="ck-slider" id="stRange" type="range" min="20" max="80" value="70" step="1" aria-label="보폭(cm)">
         </article>
-
         <!-- 허리 통증 3문항 -->
         <article class="ck-card ck-full" id="lbCard">
           <h3>허리 통증, 어떤 때 심한가요?</h3>
@@ -773,174 +872,105 @@
         </article>
       </div>
 
-      <p class="ck-note">※ 참고용 자가 체크이며 의학적 진단이 아닙니다. 통증이나 불편이 지속되면 진료를 받아 보세요.</p>
+      <p class="ck-note">* 정상 범위는 일반 참고값이며 진단이 아닙니다. 통증이 있으면 무리해 움직이지 마세요.</p>
     </div>
   </section>
 
   <script>
   (function(){
-    /* ---------- 어깨 (canvas 한 장 — 편안·통증 프레임을 각도에 따라 섞는다) ---------- */
-    var SX=221, SY=483, R=195, VW=720, VH=1280;
-    var shVal=document.getElementById('shVal'), shRange=document.getElementById('shRange');
-    var shArcOn=document.getElementById('shArcOn'), shBall=document.getElementById('shBall');
-    var shMsg=document.getElementById('shMsg'), shSvg=document.getElementById('shSvg');
-    var shCv=document.getElementById('shCanvas'), shCtx=shCv.getContext('2d');
-    var SH_CALM_N=71, SH_PAIN_N=96;
-    /* [각도, 편안 프레임, 통증 프레임] — MediaPipe로 잰 각도를 0~180°로 맞춰 5°마다 고른 프레임 */
-    var SHT=[[0,0,0],[5,24.9,13.8],[10,27.2,15.7],[15,28.5,17.5],[20,29.8,19.1],[25,31.1,20.7],[30,32.1,21.8],[35,33.4,22.9],[40,34.5,24.1],[45,35.9,25.4],[50,36.9,26.8],[55,38.3,28.2],[60,39.2,29.4],[65,39.8,30.3],[70,41.6,31.6],[75,43.6,34.7],[80,44.3,37.7],[85,44.8,42.9],[90,46.7,46.2],[95,50.2,46.5],[100,51.1,46.8],[105,51.5,47.1],[110,51.9,47.8],[115,52.5,49.6],[120,53.5,51.0],[125,54.5,52.2],[130,55.1,53.8],[135,56.5,55.6],[140,57.3,56.3],[145,57.8,56.8],[150,59.1,57.9],[155,60.5,59.5],[160,61.8,61.8],[165,63.7,63.9],[170,65.0,67.9],[175,66.9,71.2],[180,70.0,93.0]];
-    function shFrame(col,a){
-      if(a<=0) return SHT[0][col];
-      if(a>=180) return SHT[SHT.length-1][col];
-      for(var i=1;i<SHT.length;i++){
-        if(a<=SHT[i][0]){
-          var p0=SHT[i-1], p1=SHT[i];
-          return p0[col]+(p1[col]-p0[col])*((a-p0[0])/(p1[0]-p0[0]));
-        }
-      }
-      return SHT[SHT.length-1][col];
+    /* ---------- 관절 가동 범위 3탭 (어깨·목·무릎) — 인라인 SVG 관절 모형 ---------- */
+    var svg=document.getElementById('jcSvg'), panel=document.getElementById('jcPanel');
+    var val=document.getElementById('jcVal'), badge=document.getElementById('jcBadge');
+    var msg=document.getElementById('jcMsg'), range=document.getElementById('jcRange');
+    var tabs=[].slice.call(document.querySelectorAll('.jc-tab'));
+    var panels=[].slice.call(document.querySelectorAll('.jc-panel'));
+    var leads=[].slice.call(document.querySelectorAll('.jc-lead'));
+    var ctas=[].slice.call(document.querySelectorAll('.jc-cta'));
+    var arcEl={shoulder:document.getElementById('jcArcSh'),neck:document.getElementById('jcArcNk'),knee:document.getElementById('jcArcKn')};
+    var moveEl={shoulder:document.getElementById('jcArmSh'),neck:document.getElementById('jcHead'),knee:document.getElementById('jcShank')};
+    var VW=360, VH=300;
+    /* mode 0: 0°=아래(팔·종아리) / mode 1: 0°=위(머리) — 모두 왼쪽으로 회전 */
+    var P={
+      shoulder:{min:0,max:180,init:131,cx:176,cy:150,R:118,mode:0,label:'팔을 들어 올린 각도(도)',svg:'어깨 굴곡 가동 범위 참고 모형'},
+      neck:{min:0,max:60,init:38,cx:214,cy:212,R:108,mode:1,label:'고개를 숙인 각도(도)',svg:'목 굴곡(고개 숙임) 가동 범위 참고 모형'},
+      knee:{min:0,max:135,init:110,cx:196,cy:150,R:112,mode:0,label:'무릎을 굽힌 각도(도)',svg:'무릎 굴곡 가동 범위 참고 모형'}
+    };
+    /* 구간: [미만 상한, 배지, 등급(1~4), 안내] */
+    var Z={
+      shoulder:[[60,'초기 제한',1,'허리 높이 안팎이에요. 팔이 잘 올라가지 않으면 확인해 보세요.'],
+                [120,'중간 제한',2,'가슴~눈높이까지예요. 머리 감기·옷 갈아입기가 힘들 수 있어요.'],
+                [150,'경미한 제한',3,'귀 쪽까지 오르지만, 올릴 때 통증이나 뻐근함이 있으면 확인해 보세요.'],
+                [181,'정상 참고 범위',4,'귀 옆에서 머리 위까지 올라가는 정상 참고 범위예요.']],
+      neck:[[30,'숙임 제한',1,'고개 숙임이 많이 제한돼요. 목이 뻣뻣하면 확인해 보세요.'],
+            [45,'경미한 제한',2,'조금 뻣뻣해요. 숙일 때 목·어깨가 당기면 확인해 보세요.'],
+            [61,'정상 참고 범위',4,'정상 참고 범위(45~50도 안팎)까지 부드럽게 숙여집니다.']],
+      knee:[[60,'걷기 수준',1,'굽힘이 크게 제한돼요. 의자에 앉거나 계단을 오르기 힘들 수 있어요.'],
+            [90,'계단 준비',2,'평지 걷기는 되지만 계단·의자에서 일어서기는 조금 빠듯할 수 있어요.'],
+            [125,'계단·의자 수준',3,'계단 오르내리기와 의자에서 일어서기는 무난해요.'],
+            [136,'쪼그려 앉기 수준',4,'쪼그려 앉기·바닥에서 일어서기까지 무난한 정상 참고 범위예요.']]
+    };
+    var cur='shoulder', saved={};
+    function arcD(p,a){
+      var q=a*Math.PI/180, x0=p.cx, y0=p.mode?p.cy-p.R:p.cy+p.R;
+      var x1=p.cx-p.R*Math.sin(q), y1=p.mode?p.cy-p.R*Math.cos(q):p.cy+p.R*Math.cos(q);
+      if(a<=0) return 'M '+x0+' '+y0+' L '+x0+' '+y0;
+      return 'M '+x0+' '+y0+' A '+p.R+' '+p.R+' 0 0 '+(p.mode?0:1)+' '+x1.toFixed(1)+' '+y1.toFixed(1);
     }
-    function ptRad(a,rr){var r=a*Math.PI/180;return [SX-Math.sin(r)*rr, SY+Math.cos(r)*rr];}
-    function arcPath(a1,a2){
-      var p1=ptRad(a1,R), p2=ptRad(a2,R);
-      return 'M '+p1[0].toFixed(1)+' '+p1[1].toFixed(1)+' A '+R+' '+R+' 0 '+((a2-a1)>180?1:0)+' 1 '+p2[0].toFixed(1)+' '+p2[1].toFixed(1);
+    function setA(a){
+      var p=P[cur];
+      a=Math.max(p.min,Math.min(p.max,Math.round(a)));
+      saved[cur]=a;
+      val.textContent=a; range.value=a;
+      moveEl[cur].setAttribute('transform','rotate('+(p.mode?-a:a)+' '+p.cx+' '+p.cy+')');
+      arcEl[cur].setAttribute('d', arcD(p,a));
+      var z=Z[cur], hit=z[z.length-1];
+      for(var i=0;i<z.length;i++){ if(a<z[i][0]){ hit=z[i]; break; } }
+      badge.textContent=hit[1]; badge.setAttribute('class','jc-badge lv'+hit[2]);
+      var text=hit[3];
+      msg.innerHTML='<strong>'+a+'도</strong> — '+text;
+      range.setAttribute('aria-valuetext', a+'도, '+hit[1]+'. '+text);
     }
-    document.getElementById('shArc').setAttribute('d', arcPath(0,180));
-    var ticks=document.getElementById('shTicks'), ns='http://www.w3.org/2000/svg';
-    for(var a=0;a<=180;a+=15){
-      var p1=ptRad(a,R+8), p2=ptRad(a,R+22);
-      var ln=document.createElementNS(ns,'line');
-      ln.setAttribute('x1',p1[0].toFixed(1)); ln.setAttribute('y1',p1[1].toFixed(1));
-      ln.setAttribute('x2',p2[0].toFixed(1)); ln.setAttribute('y2',p2[1].toFixed(1));
-      ticks.appendChild(ln);
+    function pick(key){
+      if(!P[key]) return;
+      cur=key;
+      tabs.forEach(function(t){ var on=t.getAttribute('data-p')===key; t.setAttribute('class','jc-tab'+(on?' is-on':'')); t.setAttribute('aria-selected',on?'true':'false'); t.tabIndex=on?0:-1; });
+      panels.forEach(function(g){ g.setAttribute('class','jc-panel'+(g.getAttribute('data-p')===key?' is-on':'')); });
+      leads.forEach(function(l){ l.setAttribute('class','jc-lead'+(l.getAttribute('data-p')===key?' is-on':'')); });
+      ctas.forEach(function(c){ c.setAttribute('class','ck-acts jc-cta'+(c.getAttribute('data-p')===key?' is-on':'')); });
+      var p=P[key];
+      range.min=p.min; range.max=p.max; range.setAttribute('aria-label',p.label);
+      svg.setAttribute('aria-label',p.svg);
+      panel.setAttribute('aria-labelledby','jcTab-'+key);
+      setA(saved[key]===undefined?p.init:saved[key]);
     }
-    var shCalm=[], shPain=[];
-    function shSrc(kind,i){ return 'img/selfcheck/shoulder-'+kind+'/f'+('00'+i).slice(-3)+'.webp'; }
-    var SH_SWITCH=135;    /* 0~135° 통증 영상 · 135° 초과 편안 영상 — 한 번에 한 영상만 그린다(이중 윤곽 없음) */
-    var SH_CALM_MAX=62;   /* 편안 영상 뒤쪽 눈감고 웃는 프레임은 쓰지 않는다 */
-    var shCur=131;
-    function shDraw(){
-      var av=shCur;
-      var img=null;
-      if(av<=SH_SWITCH){
-        var fp=Math.max(0,Math.min(SH_PAIN_N-1,Math.round(shFrame(2,av))));
-        img=shPain[fp];
-      } else {
-        var fc=Math.max(0,Math.min(SH_CALM_MAX,Math.min(SH_CALM_N-1,Math.round(shFrame(1,av)))));
-        img=shCalm[fc];
-      }
-      if(img && img.complete && img.naturalWidth){ shCtx.drawImage(img,0,0,VW,VH); }
-      var b=ptRad(av,R);
-      shBall.setAttribute('cx',b[0].toFixed(1)); shBall.setAttribute('cy',b[1].toFixed(1));
-      shArcOn.setAttribute('d', av<=0?'M 0 0':arcPath(0,av));
-    }
-    (function(){
-      var left=SH_CALM_N+SH_PAIN_N;
-      function one(){ left--; shDraw(); }
-      for(var i=0;i<SH_CALM_N;i++){ var im=new Image(); im.onload=one; im.onerror=one; im.src=shSrc('calm',i); shCalm.push(im); }
-      for(var j=0;j<SH_PAIN_N;j++){ var im2=new Image(); im2.onload=one; im2.onerror=one; im2.src=shSrc('pain',j); shPain.push(im2); }
-    })();
-    function shText(a){
-      if(a>=150) return '귀 옆에서 머리 위까지 올라갑니다. 일상에서 팔을 높이 드는 동작은 대부분 가능한 각도예요.';
-      if(a>=120) return '눈높이를 넘어 귀 쪽으로 올라갑니다. 올릴 때 통증이나 힘 빠짐이 있다면 확인이 필요해요.';
-      if(a>=90) return '어깨에서 눈높이까지예요. 머리 감기·옷 갈아입기가 힘들어지는 구간이에요.';
-      if(a>=60) return '배에서 가슴 높이까지예요. 식탁·세면대는 닿아도 머리 쪽으로는 팔이 잘 안 올라가요.';
-      if(a>=30) return '허리 높이쯤이에요. 여기서 팔이 멈추거나, 어깨를 으쓱 들어 올리며 버티는 분들이 많아요.';
-      return '팔이 몸 옆에 붙어 있는 높이예요. 이 각도부터 팔이 안 올라가 힘들어하는 분들이 병원을 찾아요.';
-    }
-    function setSh(a){
-      a=Math.max(0,Math.min(180,Math.round(a)));
-      shCur=a; shVal.textContent=a; shRange.value=a;
-      shDraw();
-      var t=shText(a);
-      shMsg.innerHTML='<strong>'+a+'도</strong> — '+t;
-      shRange.setAttribute('aria-valuetext', a+'도, '+t);
-    }
-    function dropShHint(){ var hint=document.getElementById('shHint'); if(hint) hint.remove(); }
-    shRange.addEventListener('input',function(){ setSh(+shRange.value); dropShHint(); });
-    shRange.addEventListener('keydown',function(e){
-      dropShHint();
-      var k=e.key;
-      if(k==='ArrowLeft'||k==='ArrowDown'){ e.preventDefault(); setSh(+shRange.value-5); }
-      else if(k==='ArrowRight'||k==='ArrowUp'){ e.preventDefault(); setSh(+shRange.value+5); }
-      else if(k==='Home'){ e.preventDefault(); setSh(0); }
-      else if(k==='End'){ e.preventDefault(); setSh(180); }
+    tabs.forEach(function(t,i){
+      t.addEventListener('click',function(){ pick(t.getAttribute('data-p')); });
+      t.addEventListener('keydown',function(e){
+        var k=e.key, n=-1;
+        if(k==='ArrowRight'||k==='ArrowDown') n=(i+1)%tabs.length;
+        else if(k==='ArrowLeft'||k==='ArrowUp') n=(i-1+tabs.length)%tabs.length;
+        else if(k==='Home') n=0;
+        else if(k==='End') n=tabs.length-1;
+        if(n<0) return;
+        e.preventDefault();
+        pick(tabs[n].getAttribute('data-p'));
+        tabs[n].focus();
+      });
     });
-    function angFromEvent(e){
-      var r=shSvg.getBoundingClientRect(), sx=r.left+(SX/VW)*r.width, sy=r.top+(SY/VH)*r.height;
+    range.addEventListener('input',function(){ setA(+range.value); });
+    function angFrom(e){
+      var p=P[cur], r=svg.getBoundingClientRect();
+      var sx=r.left+(p.cx/VW)*r.width, sy=r.top+(p.cy/VH)*r.height;
       var dx=e.clientX-sx, dy=e.clientY-sy;
-      return Math.max(0,Math.min(180,Math.atan2(-dx,dy)*180/Math.PI));
+      var d=p.mode?Math.atan2(-dx,-dy):Math.atan2(-dx,dy);
+      return d*180/Math.PI;
     }
     var drag=false;
-    shSvg.addEventListener('pointerdown',function(e){drag=true; shSvg.setPointerCapture(e.pointerId); setSh(angFromEvent(e)); dropShHint();});
-    shSvg.addEventListener('pointermove',function(e){ if(drag) setSh(angFromEvent(e)); });
-    shSvg.addEventListener('pointerup',function(){drag=false;});
-    shSvg.addEventListener('pointercancel',function(){drag=false;});
-    setSh(131);
-    window.setTimeout(dropShHint, 7000);
-
-    /* ---------- 보폭 ---------- */
-    var CX=369, PXCM=2.04;
-    var stVal=document.getElementById('stVal'), stRange=document.getElementById('stRange');
-    var stMsg=document.getElementById('stMsg');
-    var rX1=document.getElementById('stRuleX1'), rX2=document.getElementById('stRuleX2'), rL=document.getElementById('stRuleL'), rT=document.getElementById('stRuleTxt');
-    var stVids={short:document.getElementById('stVidShort'),mid:document.getElementById('stVidMid'),walk:document.getElementById('stVidWalk')};
-    var stBadge=document.getElementById('stBadge');
-    var ST_RATE={short:0.85,mid:1.0,walk:1.15};
-    var stKind='walk', stInView=true;
-    function stPlay(){
-      Object.keys(stVids).forEach(function(k){
-        var v=stVids[k]; if(!v) return;
-        v.muted=true;
-        if(k===stKind && stInView){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
-        else v.pause();
-      });
-      var cur=stVids[stKind];
-      if(cur){ cur.playbackRate=ST_RATE[stKind]; }
-    }
-    function stSetVid(cm){
-      var k=cm<40?'short':(cm<58?'mid':'walk');
-      if(k!==stKind){
-        stKind=k;
-        Object.keys(stVids).forEach(function(key){ var v=stVids[key]; if(!v) return; v.className='st-vid'+(key===k?' is-on':''); });
-        var cur=stVids[k];
-        if(cur){ cur.playbackRate=ST_RATE[k]; try{ cur.currentTime=0; }catch(e){} }
-        stPlay();
-      }
-      var label=k==='short'?'짧은 보폭':(k==='mid'?'조금 짧은 보폭':'보통 보폭');
-      if(stBadge){ stBadge.textContent=label; stBadge.className='ck-badge is-'+k; }
-    }
-    function setSt(cm){
-      cm=Math.max(20,Math.min(80,Math.round(cm)));
-      stVal.textContent=cm; stRange.value=cm;
-      var xb=CX-cm*PXCM, xf=CX+cm*PXCM;
-      rX1.setAttribute('x1',xb.toFixed(1)); rX1.setAttribute('x2',xb.toFixed(1));
-      rX2.setAttribute('x1',xf.toFixed(1)); rX2.setAttribute('x2',xf.toFixed(1));
-      rL.setAttribute('x1',xb.toFixed(1)); rL.setAttribute('x2',xf.toFixed(1));
-      rT.setAttribute('x',CX.toFixed(1)); rT.textContent=cm+'cm';
-      var m;
-      if(cm<40) m='<strong>'+cm+'cm</strong> — 보폭이 짧아요. 무릎이 아프면 걸음이 작아지고, 같은 거리를 더 많이 걷게 됩니다.';
-      else if(cm<58) m='<strong>'+cm+'cm</strong> — 조금 짧은 편이에요. 평소보다 보폭이 줄었다면 무릎·엉덩이 상태를 확인해 보세요.';
-      else m='<strong>'+cm+'cm</strong> — 보통 성인 보폭은 60~75cm 안팎이에요.';
-      stMsg.innerHTML=m;
-      stRange.setAttribute('aria-valuetext', m.replace(/<[^>]+>/g,''));
-      stSetVid(cm);
-    }
-    /* 보통 보폭 기준선(60~75cm) 자 표시 */
-    (function(){
-      var b=document.getElementById('stBand'); if(!b) return;
-      var xs={'stBandL60':CX-60*PXCM,'stBandL75':CX-75*PXCM,'stBandR60':CX+60*PXCM,'stBandR75':CX+75*PXCM};
-      Object.keys(xs).forEach(function(id){ var el=document.getElementById(id); if(el){ el.setAttribute('x1',xs[id].toFixed(1)); el.setAttribute('x2',xs[id].toFixed(1)); } });
-      var t=document.getElementById('stBandTxt'); if(t) t.setAttribute('x',CX.toFixed(1));
-    })();
-    stRange.addEventListener('input',function(){setSt(+stRange.value);});
-    setSt(70);
-    if(window.IntersectionObserver){
-      var stStage=document.querySelector('.st-vid').closest('.ck-shwrap');
-      if(stStage){
-        new IntersectionObserver(function(es){ es.forEach(function(e){ stInView=e.isIntersecting; stPlay(); }); },{threshold:.15}).observe(stStage);
-      }
-    }
-    stPlay();
+    svg.addEventListener('pointerdown',function(e){ drag=true; try{ svg.setPointerCapture(e.pointerId); }catch(err){} setA(angFrom(e)); });
+    svg.addEventListener('pointermove',function(e){ if(drag) setA(angFrom(e)); });
+    svg.addEventListener('pointerup',function(){ drag=false; });
+    svg.addEventListener('pointercancel',function(){ drag=false; });
+    pick('shoulder');
   })();
   </script>
 
